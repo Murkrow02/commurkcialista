@@ -1,0 +1,252 @@
+
+-->
+Codice Tributo 8911 - Come compilare il Modello F24
+Salta al contenuto
+Ministero dell'Economia e delle Finanze
+Facebook
+Twitter
+Linkedin
+Instagram
+Whatsapp
+You tube
+RSS
+Lingue disponibili:
+ITA
+ENG
+DEU
+Menu di servizio
+Prenota appuntamento
+Chiamaci 800.90.96.96
+&nbsp;
+Accesso ai servizi
+Contatti e assistenza
+Trova l'ufficio
+Portale Agenzia Entrate
+Apri menu principale
+Cerca nel sito:
+Cerca
+Portale Agenzia Entrate-Riscossione
+Menu principale
+Cerca nel sito:
+Cerca
+Cittadini 
+Agevolazioni
+Dichiarazioni
+Pagamenti e rimborsi
+Fabbricati e terreni
+Accertamenti e regolarizzazioni
+Istanze e comunicazioni
+Imprese 
+Agevolazioni
+Dichiarazioni
+Pagamenti
+Rimborsi
+Fabbricati e terreni
+Accertamenti e regolarizzazioni
+Istanze
+Comunicazioni
+Professionisti 
+Agevolazioni
+Dichiarazioni
+Pagamenti
+Rimborsi
+Fabbricati e terreni
+Accertamenti e regolarizzazioni
+Istanze
+Comunicazioni
+Intermediari 
+Agevolazioni
+Dichiarazioni
+Pagamenti
+Rimborsi
+Fabbricati e terreni
+Accertamenti e regolarizzazioni
+Istanze
+Comunicazioni
+Enti e PA 
+Agevolazioni
+Dichiarazioni
+Pagamenti
+Rimborsi
+Fabbricati e terreni
+Accertamenti e regolarizzazioni
+Istanze
+Comunicazioni
+L'Agenzia 
+Chi siamo
+Uffici e Pec
+Azioni collettive
+Carta dei servizi e sistema di ascolto
+Amministrazione trasparente
+Prevenzione della corruzione e trasparenza
+L'agenzia comunica
+Informativa sul trattamento dei dati personali
+Area riservata
+Ti trovi in:
+Home
+Servizi
+Ricerca codici tributo
+Come compilare il modello F24
+Come compilare il modello F24 - Codice Tributo 8911
+SANZIONI PECUNIARIE PER ALTRE VIOLAZIONI TRIBUTARIE RELATIVE ALLE IMPOSTE SUI REDDITI ALLE IMPOSTE SOSTITUTIVE ALL'IRAP E ALL'IVA
+Sezione del Modello F24 da compilare: 
+ERARIO
+L'importo a debito deve essere versato in unica soluzione
+Riferimento Normativo: 
+Decreto legislativo 471 del 99/99/1997
+ESEMPIO 1: importo da versare
+I dati proposti nell'esempio sono solo a titolo esemplificativo
+Importo:
+6.000,00 Euro
+Anno d'imposta per cui si effettua il pagamento:
+2024
+Codice dell'atto oggetto di definizione (facoltativo):
+01068360021
+SEZIONE ERARIO
+IMPOSTE DIRETTE - IVA
+RITENUTE ALLA FONTE
+ALTRI TRIBUTI E INTERESSI
+codice tributo
+rateazione/regione/
+prov./mese rif.
+anno di
+riferimento
+importi a debito
+versati
+importi a credito
+compensati
++/-
+SALDO (A - B)
+(
+1
+)
+codice tributo
+8911
+(
+2
+)
+rateazione, regione, provincia o mese di riferimento
+(
+3
+)
+anno di riferimento
+2024
+(
+4
+)
+importi a debito versati
+6.000,00
+(
+5
+)
+importi a credito compensati
+codice ufficio
+codice atto
+(
+10
+)
+codice ufficio
+(
+11
+)
+codice atto
+0 1 0 6 8 3 6 0 0 2 1
+TOTALE A
+(
+6
+)
+totale di sezione a debito
+6.000,00
+B
+(
+7
+)
+totale di sezione a credito
+(
+8
+)
+segno del saldo di sezione
++
+(
+9
+)
+saldo di sezione
+6.000,00
+Campi del modello F24
+come compilare il campo
+(1) 
+codice tributo:
+indicare in Codice Tributo, nell'esempio '8911' - SANZIONI PECUNIARIE PER ALTRE VIOLAZIONI TRIBUTARIE RELATIVE ALLE IMPOSTE SUI REDDITI ALLE IMPOSTE SOSTITUTIVE ALL'IRAP E ALL'IVA
+(2) 
+rateazione/regione/prov/mese rif:
+NON COMPILARE
+(3) 
+anno di riferimento:
+Anno d'imposta per cui si effettua il pagamento, nell'esempio '2024'
+(4) 
+importi a debito versati:
+indicare l'importo a debito, nell'esempio 6.000,00 euro
+(5) 
+importi a credito compensati:
+NON COMPILARE
+(6) 
+TOTALE A:
+somma degli importi a debito indicati nella Sezione Erario
+(7) 
+TOTALE B:
+somma degli importi a credito indicati nella Sezione Erario, non compilare se non sono presenti importi a credito
+(8) 
++/-
+indicare il segno - se il TOTALE A &egrave; minore del TOTALE B altrimenti indicare il segno +
+(9) 
+SALDO (A - B):
+indicare il saldo (TOTALE A - TOTALE B)
+(10) 
+codice ufficio:
+NON COMPILARE
+(11) 
+codice atto:
+indicare il Codice dell'Atto oggetto di definizione, nell'esempio '01068360021'
+{dynamic}
+Chiudi finestra di dialogo
+{dynamic}
+ Chiudi
+ finestra di dialogo
+Informazioni sul sito dell'Agenzia delle Entrate
+L'Agenzia
+Chi siamo
+Amministrazione trasparente
+Atti di notifica
+Accesso civico
+Vedi tutti i contenuti
+Servizi
+Correzione dati catastali
+Controllo partita Iva
+Archivio Vies
+Verifica glifo
+Vedi tutti i servizi
+Strumenti
+Software di compilazione
+Modelli
+Specifiche tecniche
+Codici tributo
+Vedi tutti gli strumenti
+Sede Legale
+Agenzia delle Entrate - via Giorgione n. 106, 00147 Roma
+Codice Fiscale e Partita Iva: 06363391001
+Contatti e assistenza
+Prenota un appuntamento e recapiti uffici
+Direzioni regionali
+Seguici su
+Facebook
+Twitter
+Linkedin
+Instagram
+Whatsapp
+YouTube
+RSS
+Altre informazioni
+Link utili
+Archivio
+Privacy e note legali
+Dichiarazione di accessibilit&agrave;

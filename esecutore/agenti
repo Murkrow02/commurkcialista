@@ -1,0 +1,27 @@
+#!/bin/bash
+# Comandi di amministrazione dell'esecutore. Vanno lanciati come root nel contenitore.
+set -euo pipefail
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C.UTF-8
+C=/etc/agenti; umask 077
+regole() { # chi può entrare: solo gli indirizzi dei clienti
+  node -e 'const c=Object.values(JSON.parse(require("fs").readFileSync("/etc/agenti/clienti.json")));const i=[...new Set(c.map(x=>x.ip))];console.log("flush set inet filtro clienti"+(i.length?"\nadd element inet filtro clienti { "+i.join(", ")+" }":""))' > $C/clienti.nft; nft -f $C/clienti.nft
+}
+case "${1:-}" in
+  accedi) # il gettone non compare a schermo quando lo incolli e resta solo qui
+    [ -t 0 ] || { echo "Serve un terminale: ssh -t ..."; exit 1; }
+    echo "1) Apri il link nel browser, autorizza e incolla qui il codice."; echo "2) Alla fine comparirà un gettone lungo: copialo."; echo
+    HOME=$(mktemp -d) claude setup-token; echo; read -rsp "Incolla il gettone (non si vede) e premi Invio: " G; echo; G=${G//[[:space:]]/}
+    [[ "$G" =~ ^sk-ant-oat[A-Za-z0-9_-]{40,}$ ]] || { echo "Non sembra un gettone valido: non ho salvato nulla."; exit 1; }
+    printf 'CLAUDE_CODE_OAUTH_TOKEN=%s\n' "$G" > $C/claude.env; unset G; systemctl restart agenti; clear; echo "Salvato. Provo..."; agenti prova;;
+  prova) # una domanda vera, senza dati
+    D=$(mktemp -d); chown agente "$D"; set -a; . $C/claude.env; set +a; cd "$D"; if R=$(echo "Rispondi solo: funziona" | setpriv --reuid agente --regid agente --clear-groups env HOME="$D" DISABLE_AUTOUPDATER=1 timeout 90 claude -p --restricted --strict-mcp-config --no-session-persistence --tools "" --model haiku 2>&1); then echo "Claude risponde: $R"; else echo "Non risponde: ${R:0:300}"; fi; cd /; rm -rf "$D";;
+  cliente) # agenti cliente <nome> <ip> [web] : stampa la chiave una volta sola
+    [[ "${2:-}" =~ ^[a-z0-9-]{2,30}$ && "${3:-}" =~ ^[0-9]+(\.[0-9]+){3}$ ]] || { echo "Uso: agenti cliente <nome> <ip> [web]" >&2; exit 2; }
+    K=$(openssl rand -hex 32); N=$2 I=$3 W=${4:-} K=$K node -e 'const f="/etc/agenti/clienti.json",fs=require("fs"),c=JSON.parse(fs.readFileSync(f)),e=process.env;c[e.N]={impronta:require("crypto").createHash("sha256").update(e.K).digest("hex"),ip:e.I,web:e.W==="web",al_giorno:50};fs.writeFileSync(f,JSON.stringify(c,null,1))'
+    chown root:agente $C/clienti.json; chmod 640 $C/clienti.json; regole; echo "$K";;
+  togli) N=${2:?nome} node -e 'const f="/etc/agenti/clienti.json",fs=require("fs"),c=JSON.parse(fs.readFileSync(f));delete c[process.env.N];fs.writeFileSync(f,JSON.stringify(c,null,1))'; chown root:agente $C/clienti.json; chmod 640 $C/clienti.json; regole;;
+  regole) regole;;
+  clienti) node -e 'for(const [n,x] of Object.entries(JSON.parse(require("fs").readFileSync("/etc/agenti/clienti.json"))))console.log(n,x.ip,x.web?"web":"",x.al_giorno+" al giorno")';;
+  aggiorna) H=$(mktemp -d); curl -fsSL https://claude.ai/install.sh | HOME=$H bash >/dev/null 2>&1; install -m 755 "$(readlink -f "$H/.local/bin/claude")" /usr/local/bin/claude.nuovo; /usr/local/bin/claude.nuovo --version && mv /usr/local/bin/claude.nuovo /usr/local/bin/claude; rm -rf "$H";;
+  *) echo "Uso: agenti accedi | prova | cliente <nome> <ip> [web] | togli <nome> | clienti | aggiorna";;
+esac

@@ -1,0 +1,20 @@
+# Avvio: docker compose up -d --build   (dalla cartella gestionale, con il file .env accanto)
+services:
+  gestionale:
+    build: { context: .., dockerfile: gestionale/Dockerfile }
+    init: true
+    restart: unless-stopped
+    user: "${UTENTE:-1000:1000}"          # proprietario dell'archivio sul server
+    environment:
+      ORIGINE: "${ORIGINE:?impostare ORIGINE, per esempio https://iva.casa.example}"
+      TZ: Europe/Rome
+      FILE_PEC: /segreti/pec.json
+      FILE_AGENTI: /segreti/agenti.json    # facoltativo: indirizzo e chiave dell'esecutore di agenti
+    ports: ["${ASCOLTO:-127.0.0.1}:4170:4170"]   # HTTPS lo fa il reverse proxy; ASCOLTO se sta su un'altra macchina
+    volumes:
+      - "${CARTELLA_ARCHIVIO:?impostare CARTELLA_ARCHIVIO}:/archivio"
+      - "${CARTELLA_SEGRETI:?impostare CARTELLA_SEGRETI, fuori dall'archivio}:/segreti"   # password della PEC
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

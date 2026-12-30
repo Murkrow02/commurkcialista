@@ -1,0 +1,393 @@
+{
+ "oggi": "2026-12-29",
+ "anni": [
+  2023,
+  2024,
+  2025
+ ],
+ "profilo": {
+  "inizio_attivita": "2023-01-01",
+  "ateco_2007": "631130",
+  "regime": "RF19",
+  "cassa": "gestione_separata",
+  "altra_previdenza": false,
+  "nuova_attivita": false
+ },
+ "fatture": [
+  {
+   "id": "2023/1",
+   "tipo": "fattura",
+   "data": "2023-01-19",
+   "importo_cent": 95974,
+   "data_incasso": "2023-01-19",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2023/2",
+   "tipo": "fattura",
+   "data": "2023-01-29",
+   "importo_cent": 37019,
+   "data_incasso": "2023-02-28",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2023/3",
+   "tipo": "fattura",
+   "data": "2023-02-10",
+   "importo_cent": 17648,
+   "data_incasso": "2023-02-11",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2023/4",
+   "tipo": "fattura",
+   "data": "2023-02-28",
+   "importo_cent": 37977,
+   "data_incasso": "2023-03-01",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2023/5",
+   "tipo": "fattura",
+   "data": "2023-03-14",
+   "importo_cent": 37115,
+   "data_incasso": "2023-03-15",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2023/6",
+   "tipo": "fattura",
+   "data": "2023-04-02",
+   "importo_cent": 28219,
+   "data_incasso": "2023-04-03",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2023/7",
+   "tipo": "fattura",
+   "data": "2023-12-26",
+   "importo_cent": 151847,
+   "data_incasso": "2024-01-25",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/1",
+   "tipo": "fattura",
+   "data": "2024-01-22",
+   "importo_cent": 10997,
+   "data_incasso": "2024-01-23",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/2",
+   "tipo": "fattura",
+   "data": "2024-02-10",
+   "importo_cent": 103829,
+   "data_incasso": "2024-03-11",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/3",
+   "tipo": "fattura",
+   "data": "2024-03-04",
+   "importo_cent": 17077,
+   "data_incasso": "2024-04-03",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/4",
+   "tipo": "fattura",
+   "data": "2024-03-12",
+   "importo_cent": 349491,
+   "data_incasso": "2024-03-27",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/5",
+   "tipo": "fattura",
+   "data": "2024-03-29",
+   "importo_cent": 15886,
+   "data_incasso": "2024-04-13",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/6",
+   "tipo": "fattura",
+   "data": "2024-04-10",
+   "importo_cent": 9501,
+   "data_incasso": "2024-04-11",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/7",
+   "tipo": "fattura",
+   "data": "2024-04-16",
+   "importo_cent": 35899,
+   "data_incasso": "2024-04-17",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/8",
+   "tipo": "fattura",
+   "data": "2024-04-23",
+   "importo_cent": 214135,
+   "data_incasso": "2024-04-26",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/1",
+   "tipo": "fattura",
+   "data": "2025-02-06",
+   "importo_cent": 18592,
+   "data_incasso": null,
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/NC1",
+   "tipo": "nota_credito",
+   "data": "2025-02-08",
+   "importo_cent": 18592,
+   "data_incasso": null,
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": "2025/1"
+  },
+  {
+   "id": "2025/2",
+   "tipo": "fattura",
+   "data": "2025-03-05",
+   "importo_cent": 500020,
+   "data_incasso": "2025-04-04",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/3",
+   "tipo": "fattura",
+   "data": "2025-03-25",
+   "importo_cent": 175673,
+   "data_incasso": "2025-04-24",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/4",
+   "tipo": "fattura",
+   "data": "2025-05-05",
+   "importo_cent": 27698,
+   "data_incasso": "2025-05-08",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/5",
+   "tipo": "fattura",
+   "data": "2025-06-11",
+   "importo_cent": 107047,
+   "data_incasso": null,
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/NC2",
+   "tipo": "nota_credito",
+   "data": "2025-06-23",
+   "importo_cent": 107047,
+   "data_incasso": null,
+   "elettronica": true,
+   "bollo_virtuale": false,
+   "storna": "2025/5"
+  },
+  {
+   "id": "2025/6",
+   "tipo": "fattura",
+   "data": "2025-07-19",
+   "importo_cent": 39881,
+   "data_incasso": "2025-09-17",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/7",
+   "tipo": "fattura",
+   "data": "2025-12-25",
+   "importo_cent": 174808,
+   "data_incasso": "2025-12-26",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  }
+ ],
+ "versamenti": [
+  {
+   "data": "2024-06-27",
+   "codice": "1792",
+   "anno_rif": 2023,
+   "debito_cent": 38250,
+   "credito_cent": 0
+  },
+  {
+   "data": "2024-06-27",
+   "codice": "PXX",
+   "anno_rif": 2023,
+   "debito_cent": 44600,
+   "credito_cent": 0
+  },
+  {
+   "data": "2024-06-27",
+   "codice": "1790",
+   "anno_rif": 2024,
+   "debito_cent": 12750,
+   "credito_cent": 0
+  },
+  {
+   "data": "2024-11-25",
+   "codice": "1791",
+   "anno_rif": 2024,
+   "debito_cent": 19125,
+   "credito_cent": 0
+  },
+  {
+   "data": "2024-06-27",
+   "codice": "PXX",
+   "anno_rif": 2024,
+   "debito_cent": 17748,
+   "credito_cent": 0
+  },
+  {
+   "data": "2024-11-25",
+   "codice": "PXX",
+   "anno_rif": 2024,
+   "debito_cent": 17748,
+   "credito_cent": 0
+  },
+  {
+   "data": "2025-06-27",
+   "codice": "1792",
+   "anno_rif": 2024,
+   "debito_cent": 34600,
+   "credito_cent": 0
+  },
+  {
+   "data": "2025-06-27",
+   "codice": "PXX",
+   "anno_rif": 2024,
+   "debito_cent": 123200,
+   "credito_cent": 0
+  },
+  {
+   "data": "2025-06-27",
+   "codice": "1790",
+   "anno_rif": 2025,
+   "debito_cent": 59475,
+   "credito_cent": 0
+  },
+  {
+   "data": "2025-11-25",
+   "codice": "1791",
+   "anno_rif": 2025,
+   "debito_cent": 15860,
+   "credito_cent": 0
+  },
+  {
+   "data": "2025-06-27",
+   "codice": "PXX",
+   "anno_rif": 2025,
+   "debito_cent": 63486,
+   "credito_cent": 0
+  },
+  {
+   "data": "2025-11-25",
+   "codice": "PXX",
+   "anno_rif": 2025,
+   "debito_cent": 95229,
+   "credito_cent": 0
+  },
+  {
+   "data": "2026-06-27",
+   "codice": "PXX",
+   "anno_rif": 2025,
+   "debito_cent": 1870,
+   "credito_cent": 0
+  },
+  {
+   "data": "2026-06-27",
+   "codice": "1790",
+   "anno_rif": 2026,
+   "debito_cent": 25000,
+   "credito_cent": 0
+  },
+  {
+   "data": "2026-11-25",
+   "codice": "1791",
+   "anno_rif": 2026,
+   "debito_cent": 25000,
+   "credito_cent": 0
+  },
+  {
+   "data": "2026-06-27",
+   "codice": "PXX",
+   "anno_rif": 2026,
+   "debito_cent": 64143,
+   "credito_cent": 0
+  },
+  {
+   "data": "2026-11-25",
+   "codice": "PXX",
+   "anno_rif": 2026,
+   "debito_cent": 96215,
+   "credito_cent": 0
+  }
+ ],
+ "conferme": {
+  "2023": {
+   "fatture": 7,
+   "note_credito": 0
+  },
+  "2024": {
+   "fatture": 8,
+   "note_credito": 0
+  },
+  "2025": {
+   "fatture": 7,
+   "note_credito": 2
+  }
+ }
+}

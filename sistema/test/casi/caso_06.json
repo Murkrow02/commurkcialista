@@ -1,0 +1,204 @@
+{
+ "oggi": "2026-12-29",
+ "anni": [
+  2024,
+  2025
+ ],
+ "profilo": {
+  "inizio_attivita": "2024-01-01",
+  "ateco_2007": "741021",
+  "regime": "RF19",
+  "cassa": "gestione_separata",
+  "altra_previdenza": false,
+  "nuova_attivita": true
+ },
+ "fatture": [
+  {
+   "id": "2024/1",
+   "tipo": "fattura",
+   "data": "2024-01-08",
+   "importo_cent": 1011111,
+   "data_incasso": "2024-03-08",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/2",
+   "tipo": "fattura",
+   "data": "2024-01-17",
+   "importo_cent": 1011111,
+   "data_incasso": "2024-02-16",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/3",
+   "tipo": "fattura",
+   "data": "2024-01-31",
+   "importo_cent": 1011111,
+   "data_incasso": "2024-02-01",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/4",
+   "tipo": "fattura",
+   "data": "2024-02-10",
+   "importo_cent": 1011111,
+   "data_incasso": "2024-03-11",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/5",
+   "tipo": "fattura",
+   "data": "2024-03-02",
+   "importo_cent": 1011111,
+   "data_incasso": "2024-03-17",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/6",
+   "tipo": "fattura",
+   "data": "2024-03-23",
+   "importo_cent": 1011111,
+   "data_incasso": "2024-03-26",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/7",
+   "tipo": "fattura",
+   "data": "2024-04-06",
+   "importo_cent": 1011111,
+   "data_incasso": "2024-04-07",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/8",
+   "tipo": "fattura",
+   "data": "2024-04-27",
+   "importo_cent": 1011111,
+   "data_incasso": "2024-04-30",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2024/9",
+   "tipo": "fattura",
+   "data": "2024-05-10",
+   "importo_cent": 1011111,
+   "data_incasso": "2024-05-10",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/1",
+   "tipo": "fattura",
+   "data": "2025-03-15",
+   "importo_cent": 7846,
+   "data_incasso": "2025-03-15",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/NC1",
+   "tipo": "nota_credito",
+   "data": "2025-04-27",
+   "importo_cent": 7846,
+   "data_incasso": "2025-04-27",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": "2025/1"
+  },
+  {
+   "id": "2025/2",
+   "tipo": "fattura",
+   "data": "2025-04-12",
+   "importo_cent": 842704,
+   "data_incasso": "2025-06-11",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/3",
+   "tipo": "fattura",
+   "data": "2025-05-08",
+   "importo_cent": 167445,
+   "data_incasso": "2025-05-11",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  },
+  {
+   "id": "2025/4",
+   "tipo": "fattura",
+   "data": "2025-05-31",
+   "importo_cent": 23139,
+   "data_incasso": "2025-06-15",
+   "elettronica": true,
+   "bollo_virtuale": true,
+   "storna": null
+  }
+ ],
+ "versamenti": [
+  {
+   "data": "2025-06-27",
+   "codice": "1792",
+   "anno_rif": 2024,
+   "debito_cent": 354900,
+   "credito_cent": 0
+  },
+  {
+   "data": "2025-06-27",
+   "codice": "PXX",
+   "anno_rif": 2024,
+   "debito_cent": 1850400,
+   "credito_cent": 0
+  },
+  {
+   "data": "2025-06-27",
+   "codice": "1790",
+   "anno_rif": 2025,
+   "debito_cent": 177450,
+   "credito_cent": 0
+  },
+  {
+   "data": "2025-11-25",
+   "codice": "1791",
+   "anno_rif": 2025,
+   "debito_cent": 177450,
+   "credito_cent": 0
+  },
+  {
+   "data": "2025-06-27",
+   "codice": "PXX",
+   "anno_rif": 2025,
+   "debito_cent": 1110269,
+   "credito_cent": 0
+  }
+ ],
+ "conferme": {
+  "2024": {
+   "fatture": 9,
+   "note_credito": 0
+  },
+  "2025": {
+   "fatture": 4,
+   "note_credito": 1
+  }
+ }
+}

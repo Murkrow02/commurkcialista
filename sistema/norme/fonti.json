@@ -1,0 +1,314 @@
+{
+  "note": "Solo siti ufficiali. Aggiungere una fonte per volta, con anno d'imposta e uso. 'mobile' = pagina che cambia nel tempo.",
+  "domini_ammessi": [
+    "agenziaentrate.gov.it",
+    "inps.it",
+    "normattiva.it",
+    "gazzettaufficiale.it",
+    "finanze.it",
+    "finanze.gov.it"
+  ],
+  "fonti": [
+    {
+      "id": "ade_pf3_istruzioni_2026",
+      "anno": 2025,
+      "uso": "Quadro LM",
+      "file": "ade_pf3_istruzioni_2026.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf3_istruzioni_2026_agg-13-05-2026"
+    },
+    {
+      "id": "ade_pf2_istruzioni_2026",
+      "anno": 2025,
+      "uso": "Quadro RR",
+      "file": "ade_pf2_istruzioni_2026.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf2_istruzioni_2026_agg-13-05-2026"
+    },
+    {
+      "id": "ade_pf3_modello_2026",
+      "anno": 2025,
+      "uso": "Modello LM",
+      "file": "ade_pf3_modello_2026.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf3_modello_2026"
+    },
+    {
+      "id": "ade_pf1_istruzioni_2026",
+      "anno": 2025,
+      "uso": "Termini, integrativa, RX, familiari a carico",
+      "file": "ade_pf1_istruzioni_2026.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf1_istruzioni_2026"
+    },
+    {
+      "id": "ade_pf3_istruzioni_2025",
+      "anno": 2024,
+      "uso": "Quadro LM",
+      "file": "ade_pf3_istruzioni_2025.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf3_istruzioni_2025"
+    },
+    {
+      "id": "ade_pf2_istruzioni_2025",
+      "anno": 2024,
+      "uso": "Quadro RR",
+      "file": "ade_pf2_istruzioni_2025.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf2_istruzioni_2025"
+    },
+    {
+      "id": "ade_pf3_istruzioni_2024",
+      "anno": 2023,
+      "uso": "Quadro LM",
+      "file": "ade_pf3_istruzioni_2024.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/5933817/PF3_istruzioni_2024_agg+19+04+2024.pdf/de2e78c5-2208-c714-2c1f-57edd2d6a1a3"
+    },
+    {
+      "id": "ade_guida_bollo",
+      "anno": 2026,
+      "uso": "Bollo: elenchi, scadenze, soglie",
+      "file": "ade_guida_bollo_2026-06.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/l-imposta_di_bollo_sulle_fatture_elettronichegiugno2026"
+    },
+    {
+      "id": "ade_circ_32E_2023",
+      "anno": 2023,
+      "uso": "Forfetario: accesso, uscita, soglie",
+      "file": "ade_circolare_32E_2023.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/5718712/Circolare_n_32_Regime+forfetario_05_12_2023.pdf/23d1370d-6bba-0eb7-70b8-d1d24d5a1c0f"
+    },
+    {
+      "id": "ade_circ_10E_2016",
+      "anno": 2016,
+      "uso": "Forfetario: principio di cassa, acquisti esteri, contributi",
+      "file": "ade_circolare_10E_2016.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/298247/Circolare+10E+del+4+aprile+2016_Circolare+n.+10_E+del+4+aprile+2016.pdf"
+    },
+    {
+      "id": "inps_circ_12_2023",
+      "anno": 2023,
+      "uso": "Aliquote e minimali",
+      "file": "inps_circolare_12_2023.pdf",
+      "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/02/Circolare_14061/Allegati/14018_Circolare-numero-12-del-01-02-2023.pdf"
+    },
+    {
+      "id": "inps_circ_24_2024",
+      "anno": 2024,
+      "uso": "Aliquote e minimali",
+      "file": "inps_circolare_24_2024.pdf",
+      "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/01/Circolare_14455/Allegati/14714_Circolare-numero-24-del-29-01-2024.pdf"
+    },
+    {
+      "id": "inps_circ_27_2025",
+      "anno": 2025,
+      "uso": "Aliquote e minimali",
+      "file": "inps_circolare_27_2025.pdf",
+      "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2025/01/Circolare_14807/Allegati/15871_Circolare-numero-27-del-30-01-2025.pdf"
+    },
+    {
+      "id": "inps_circ_8_2026",
+      "anno": 2026,
+      "uso": "Aliquote e minimali",
+      "file": "inps_circolare_8_2026.pdf",
+      "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15153/Allegati/16573_Circolare-numero-8-del-03-02-2026.pdf"
+    },
+    {
+      "id": "ade_scheda_forfetario",
+      "anno": null,
+      "mobile": true,
+      "uso": "Requisiti in vigore",
+      "file": "ade_scheda_forfetario.html",
+      "url": "https://www.agenziaentrate.gov.it/portale/regime-forfetario-le-regole-2020-/infogen-regime-forfetario-le-regole-2020-"
+    },
+    {
+      "id": "ade_pf3_bozza_2027",
+      "anno": 2026,
+      "uso": "BOZZA istruzioni LM 2027: solo per anticipare modifiche, mai per i calcoli definitivi",
+      "file": "ade_pf3_bozza_istruzioni_2027.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/10569840/BOZZA_PF3_2027_istruzioni.pdf/e80cfba4-a59c-c325-c0c0-8013c9f3ff05?t=1797590128538"
+    },
+    {
+      "id": "ade_ris_93E_2019",
+      "anno": 2019,
+      "uso": "Acconti imposta sostitutiva: rate e percentuali (art. 58 DL 124/2019)",
+      "file": "ade_risoluzione_93E_2019.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/2139920/Risoluzione+n.+93+del+12+novembre+2019.pdf/731cf395-788b-06d4-4d6b-f8f69be11928"
+    },
+    {
+      "id": "ade_scad_forf_2024-07-31",
+      "anno": 2023,
+      "uso": "Scadenza saldo 2023 e primo acconto 2024 forfetari",
+      "file": "ade_scad_forf_2024-07-31.html",
+      "url": "https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?op=4&chi=3691&cosa=10328&come=424&entroil=31-07-2024",
+      "mobile": true
+    },
+    {
+      "id": "ade_scad_forf_2025-09-16",
+      "anno": 2024,
+      "uso": "Scadenza saldo 2024 e primo acconto 2025 (proroga)",
+      "file": "ade_scad_forf_2025-09-16.html",
+      "url": "https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?op=4&chi=3921&cosa=11137&come=504&entroil=16-09-2025&vista=1",
+      "mobile": true
+    },
+    {
+      "id": "ade_scad_forf_2026-06-30",
+      "anno": 2025,
+      "uso": "Scadenza saldo 2025 e primo acconto 2026 forfetari",
+      "file": "ade_scad_forf_2026-06-30.html",
+      "url": "https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?chi=3994&come=507&cosa=11518&entroil=30-06-2026&op=4&vista=0",
+      "mobile": true
+    },
+    {
+      "id": "ade_scad_forf_2026-10-16",
+      "anno": 2025,
+      "uso": "Scadenza saldo 2025 e primo acconto 2026 forfetari, proroga",
+      "file": "ade_scad_forf_2026-10-16.html",
+      "url": "https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?op=4&chi=4069&cosa=11822&come=507&entroil=16-10-2026&vista=1",
+      "mobile": true
+    },
+    {
+      "id": "ade_scheda_imposte_redditi",
+      "anno": null,
+      "uso": "Termini di versamento, proroga 2026, acconti",
+      "file": "ade_scheda_imposte_redditi.html",
+      "url": "https://www.agenziaentrate.gov.it/portale/schede/pagamenti/imposte-sui-redditi/cosa-imposte-sui-redditi",
+      "mobile": true
+    },
+    {
+      "id": "ade_calendario",
+      "anno": null,
+      "uso": "Info, assistenza e calendario: proroga 2026",
+      "file": "ade_calendario.html",
+      "url": "https://www.agenziaentrate.gov.it/portale/info-assistenza-e-calendario2",
+      "mobile": true
+    },
+    {
+      "id": "ade_pagamenti_imposte",
+      "anno": null,
+      "uso": "Pagamenti delle imposte: proroga 2023",
+      "file": "ade_pagamenti_imposte.html",
+      "url": "https://www.agenziaentrate.gov.it/portale/imprese/pagamenti/pagamenti-delle-imposte",
+      "mobile": true
+    },
+    {
+      "id": "ade_codici_iva",
+      "anno": null,
+      "uso": "Codici tributo IVA",
+      "file": "ade_codici_iva.html",
+      "url": "https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/elencoTributi.php?Q1=Tutte&Q2=Tutte&Q3=IVA&Q4=Tutte",
+      "mobile": true
+    },
+    {
+      "id": "ade_ris_59E_2015",
+      "anno": 2015,
+      "uso": "Codici 1790, 1791, 1792",
+      "file": "ade_ris_59E_2015.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/303445/Risoluzione+n.+59+del+11+giugno+2015_RISOLUZIONE+59_E+DEL+11+GIUGNO+2015.pdf/cc2855cf-a72f-243a-4f90-389d75b598e4"
+    },
+    {
+      "id": "ade_interpello_52_2022",
+      "anno": 2022,
+      "uso": "Bollo: art. 13 tariffa DPR 642/1972",
+      "file": "ade_interpello_52_2022.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/4081309/Risposta_52_25.01.2022.pdf/b7e8ceb7-5eb9-34d3-6bad-b865e0731176"
+    },
+    {
+      "id": "ade_consulenza_14_2020",
+      "anno": 2020,
+      "uso": "Bollo: art. 13 tariffa, elenco documenti",
+      "file": "ade_consulenza_14_2020.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/2957147/Consulenza+giuridica+n.+14+del+10+dicembre+2020.pdf/85fa6a07-f171-28d6-3967-ca85cf7697c6"
+    },
+    {
+      "id": "inps_circ_105_2025",
+      "anno": 2024,
+      "uso": "Quadro RR: base, acconti, credito, F24 (redditi 2024)",
+      "file": "inps_circ_105_2025.pdf",
+      "url": "https://servizi2.inps.it/Servizi/CircMessStd/maestro.ashx?idAllegato=16131&flagOriginale=1"
+    },
+    {
+      "id": "ade_scad_forf_2025-01-16",
+      "anno": 2024,
+      "uso": "Rinvio seconda rata acconto 2024 forfetari",
+      "file": "ade_scad_forf_2025-01-16.html",
+      "url": "https://www1.agenziaentrate.gov.it/servizi/scadenzario/main.php?op=4&chi=3790&cosa=10825&come=504&entroil=16-01-2025",
+      "mobile": true
+    },
+    {
+      "id": "ade_com_2023-11-09",
+      "anno": 2023,
+      "uso": "Rinvio seconda rata acconto 2023 al 16/1/2024",
+      "file": "ade_com_2023-11-09.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/5671385/053_+Com.st.+Circolare+rinvio+secondo+acconto+Irpef+09.11.23/27052049-5a51-c26a-6512-d001cfe62c69"
+    },
+    {
+      "id": "ade_codice_8911",
+      "anno": null,
+      "uso": "Codice 8911",
+      "file": "ade_codice_8911.html",
+      "url": "https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/SezioneErario.php?CT=8911",
+      "mobile": true
+    },
+    {
+      "id": "norm_dlgs13_2024_art37",
+      "anno": 2023,
+      "uso": "Proroga 31/7/2024 (saldo 2023, primo acconto 2024)",
+      "file": "norm_dlgs13_2024_art37.html",
+      "url": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2024-02-21&atto.codiceRedazionale=24G00026&atto.articolo.numero=37&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=&tabID=0.2103126893610059&title=lbl.dettaglioAtto",
+      "mobile": true
+    },
+    {
+      "id": "inps_circ_52_2023",
+      "anno": 2022,
+      "uso": "Quadro RR redditi 2022, acconti 2023",
+      "file": "inps_circ_52_2023.pdf",
+      "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/06/Circolare_14174/Allegati/14197_Circolare-numero-52-del-07-06-2023.pdf"
+    },
+    {
+      "id": "inps_news_rr_2026",
+      "anno": 2025,
+      "uso": "Notizia circ. INPS 62/2026: quadro RR",
+      "file": "inps_news_rr_2026.html",
+      "url": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.05.artigiani-commercianti-e-gestione-separata-indicazioni-sul-quadro-rr.html",
+      "mobile": true
+    },
+    {
+      "id": "inps_news_rr_2024",
+      "anno": 2023,
+      "uso": "Notizia circ. INPS 72/2024: quadro RR",
+      "file": "inps_news_rr_2024.html",
+      "url": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2024.06.artigiani-commercianti-e-gestione-separata-quadro-rr-e-contributi.html",
+      "mobile": true
+    },
+    {
+      "id": "ade_pf2_istruzioni_2024",
+      "anno": 2023,
+      "uso": "Quadro RR",
+      "file": "ade_pf2_istruzioni_2024.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/5933817/PF2_Istruzioni_2024+agg+19+04+2024.pdf/e62f23d0-67db-0b19-5057-3397445ec7bd"
+    },
+    {
+      "id": "ade_pf1_istruzioni_2025",
+      "anno": 2024,
+      "uso": "Termini, arrotondamento, RX (redditi 2024)",
+      "file": "ade_pf1_istruzioni_2025.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf1_istruzioni_2025"
+    },
+    {
+      "id": "norm_l151_2025",
+      "anno": 2026,
+      "uso": "Giorni festivi: L. 260/1949 art. 2 con il 4 ottobre dal 2026",
+      "file": "norm_l151_2025.pdf",
+      "url": "https://www.gazzettaufficiale.it/eli/gu/2025/10/10/236/sg/pdf"
+    },
+    {
+      "id": "ade_pf1_istruzioni_2024",
+      "anno": 2023,
+      "uso": "Arrotondamento, termini, RX (redditi 2023)",
+      "file": "ade_pf1_istruzioni_2024.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/5933817/PF1_2024_istruzioni_agg+11+06+2025.pdf/5b743604-d46c-d3f6-084e-d5bba2374894?t=1749646623645"
+    },
+    {
+      "id": "ade_interpello_400_2019",
+      "anno": 2019,
+      "uso": "Credito INPS già dedotto e poi compensato in F24: effetto su LM35",
+      "file": "ade_interpello_400_2019.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/2059938/Risposta+n.+400+del+2019.pdf/8b3e1b78-21e5-5f74-0037-c81896fa8f94"
+    }
+  ]
+}

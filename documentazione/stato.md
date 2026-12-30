@@ -1,0 +1,25 @@
+# Stato e lavori aperti
+
+Aggiornato il 30 dicembre 2026. Chi chiude un punto lo toglie da qui.
+
+## Funziona
+
+Calcoli 2023-2026, archivio, importazioni, dichiarazione letta dal PDF, fatture con più righe, invio PEC, copia di cortesia, scadenze, progetti con preventivi, allegati e issue, assistente ✨ con dati ripuliti, app installabile sul telefono, confronto tra anni, esportazioni.
+
+**Non ancora provato con dati reali**: l'invio di una fattura vera al Sistema di Interscambio e di una copia di cortesia vera a un cliente. I test usano una rete finta.
+
+## Da fare, con una data
+
+- **Dall'11 gennaio 2027**: confrontare l'XML con le specifiche SdI 1.8.5 prima di inviare fatture.
+- **Gennaio 2027**: parametri 2027 in `sistema/parametri/`. Senza, il motore blocca l'anno.
+- **2027, alla pubblicazione delle istruzioni definitive**: verificare i parametri 2026 segnati `"verificato": false`.
+
+## Da fare, senza data
+
+- Attività iniziate prima del 2023: mancano i parametri e un modo per scrivere i crediti di partenza.
+- Altri gestori PEC oltre ad Aruba.
+- Codici ATECO 2025: oggi serve quello della versione 2007.
+- Tolleranza di 1 € sull'avviso dei crediti che dipendono dall'arrotondamento.
+- Controllo ✨ automatico nei periodi delle novità fiscali.
+- PDF riepilogativo annuale.
+- Server MCP per usare progetti e fatture da un agente.

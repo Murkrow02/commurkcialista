@@ -1,0 +1,51 @@
+# Tutto escluso, poi si ammette solo codice e materiale pubblico.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CLAUDE.md
+!/AGENTS.md
+!/documentazione/
+!/.dockerignore
+!/sistema/
+!/gestionale/
+!/esecutore/
+
+# Dati personali: mai nel repository
+archivio/
+archivio-*/
+segreti/
+/sistema/dati/
+/sistema/privacy/*
+!/sistema/privacy/anonimizza.mjs
+/sistema/test/*/
+!/sistema/test/casi/
+/sistema/agenti/rapporti/
+/gestionale/server/importa-*.ts
+# Indirizzi veri dell'installazione
+/documentazione/locale.md
+# Password, chiavi e documenti, ovunque finiscano
+.env*
+*.env
+pec*.json
+agenti.json
+clienti.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.p7m
+*.pdf
+*.csv
+*.xml
+*.xlsx
+*.zip
+*.db*
+*.sqlite*
+
+# Fonti pubbliche riscaricabili con norme/scarica.py
+/sistema/norme/ufficiali/
+
+node_modules/
+dist/
+.DS_Store
