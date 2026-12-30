@@ -12,6 +12,7 @@ import { Scadenze } from './scadenze.tsx';
 import { Accesso, Documenti } from './documenti.tsx';
 import { Cerca, Progetti } from './progetti.tsx';
 import { Andamento } from './andamento.tsx';
+import { Guida } from './guida.tsx';
 import { Importa } from './importa.tsx';
 import { Aiuto, useControllo, type Avvio } from './aiuto.tsx';
 import { registraServiceWorker } from './installa.tsx';
@@ -23,9 +24,11 @@ function Entra({ ok }: { ok: () => void }) {
   return <main className="porta"><form className="blocco pila" onSubmit={invia}><h1>Ciao</h1>{browserSupportsWebAuthn() && <button type="button" className="btn" disabled={att} onClick={() => prova(async () => api('passkey/entra', await startAuthentication({ optionsJSON: await api('passkey/entra') })))}><Fingerprint />Entra con impronta o volto</button>}<label>Password<input name="p" type="password" autoComplete="current-password" required /></label>{e && <p className="errore" role="alert">{e}</p>}<button className="btn vetro" disabled={att}>Entra con password</button></form></main>;
 }
 const VISTE: Record<string, [string, (p: P) => ReactNode, LucideIcon]> = { home: ['Home', Home, House], progetti: ['Progetti', Progetti, BriefcaseBusiness], fatture: ['Fatture', Fatture, FileText], pagamenti: ['Pagamenti', Pagamenti, CreditCard], scadenze: ['Scadenze', Scadenze, CalendarDays], andamento: ['Andamento', Andamento, ChartColumn], documenti: ['Documenti', Documenti, FolderOpen], accesso: ['Impostazioni', Accesso, Settings] };
+/** Pagine che si aprono da un pulsante e non stanno nel menu: nel menu resta accesa quella da cui dipendono. */
+const DENTRO: Record<string, [string, (p: P) => ReactNode]> = { dichiarazione: ['scadenze', Guida] };
 /** Su telefono la barra tiene quattro pagine grandi: queste stanno dietro ai tre puntini. */
 const ALTRE = ['pagamenti', 'andamento', 'documenti', 'accesso'];
-const dalLink = () => { const n = location.hash.slice(1); return Object.hasOwn(VISTE, n.split('/')[0]!) ? n : 'home'; };
+const dalLink = () => { const n = location.hash.slice(1); const v = n.split('/')[0]!; return Object.hasOwn(VISTE, v) || Object.hasOwn(DENTRO, v) ? n : 'home'; };
 function App() {
   const [s, setS] = useState<any>(null), [dentro, setD] = useState<boolean | null>(null), [msg, setMsg] = useState<{ t: string; male: boolean } | null>(null), [dove, setV] = useState(dalLink), [cerco, setCerco] = useState(false), v = dove.split('/')[0]!, [imp, setImp] = useState<{ file: File[]; nota?: string } | null>(null), [sopra, setSopra] = useState(false), [aiuto, setAiuto] = useState<Avvio | null>(null), timer = useRef(0);
   const dici = (t: string, male = false) => { clearTimeout(timer.current); setMsg({ t, male }); if (!male) timer.current = window.setTimeout(() => setMsg(null), 3500); };
@@ -42,8 +45,8 @@ function App() {
   const fai: Fai = async (f, fatto) => { try { await f(); await carica(); fatto ? dici(fatto) : setMsg(null); return true; } catch (x) { await carica(); guasto(x); return false; } };
   const avviso = <div className="avvisi" role="status" popover="manual" ref={e => { if (!e) return; try { e.hidePopover(); if (msg) e.showPopover(); } catch { /* browser senza popover: resta nel flusso */ } }}>{msg && <p className={msg.male ? 'male' : ''}>{msg.t}{msg.male && <button type="button" className="piano" onClick={() => setMsg(null)}>Chiudi</button>}</p>}</div>;
   if (dentro === false) return <Entra ok={carica} />; if (!s) return <><main className="porta"><p className="t">Apro l’archivio…</p></main>{avviso}</>;
-  const Vista = VISTE[v]![1], vai = (n: string) => { location.hash = n; }, p: P = { s, fai, vai, importa: nota => setImp({ file: [], nota }), arg: dove.slice(v.length + 1), cerca: () => setCerco(true), aiuta: s.aiuto.attivo ? setAiuto : undefined };
-  return <><Lente di=".menu" /><nav className="menu" aria-label="Pagine">{Object.entries(VISTE).map(([k, [n, , Icona]]) => <button type="button" key={k} aria-current={k === v ? 'page' : undefined} aria-label={n} title={n} className={`${k === 'accesso' ? 'solo' : ''} ${ALTRE.includes(k) ? 'extra' : ''}`} onClick={() => vai(k)}><Icona /><span>{n}</span></button>)}<button type="button" className="altro" popoverTarget="altre" aria-label="Altre pagine" aria-current={ALTRE.includes(v) ? 'true' : undefined}><Ellipsis /></button></nav>
+  const Vista = DENTRO[v]?.[1] ?? VISTE[v]![1], voce = DENTRO[v]?.[0] ?? v, vai = (n: string) => { location.hash = n; }, p: P = { s, fai, vai, importa: nota => setImp({ file: [], nota }), arg: dove.slice(v.length + 1), cerca: () => setCerco(true), aiuta: s.aiuto.attivo ? setAiuto : undefined };
+  return <><Lente di=".menu" /><nav className="menu" aria-label="Pagine">{Object.entries(VISTE).map(([k, [n, , Icona]]) => <button type="button" key={k} aria-current={k === voce ? 'page' : undefined} aria-label={n} title={n} className={`${k === 'accesso' ? 'solo' : ''} ${ALTRE.includes(k) ? 'extra' : ''}`} onClick={() => vai(k)}><Icona /><span>{n}</span></button>)}<button type="button" className="altro" popoverTarget="altre" aria-label="Altre pagine" aria-current={ALTRE.includes(v) ? 'true' : undefined}><Ellipsis /></button></nav>
     <div id="altre" popover="auto" role="navigation" aria-label="Altre pagine">{ALTRE.map(k => { const [n, , Icona] = VISTE[k]!; return <button type="button" key={k} popoverTarget="altre" popoverTargetAction="hide" aria-current={k === v ? 'page' : undefined} onClick={() => vai(k)}><Icona />{n}</button>; })}</div><main key={dove.split('/').slice(0, dove.startsWith('fatture/progetto/') ? 3 : 2).join('/')}><Vista {...p} /></main>
     {p.aiuta && <button type="button" className="btn chiedi" aria-label="Chiedi a Claude" onClick={() => setAiuto({})}><Sparkles /><span>Chiedi</span></button>}{aiuto && <Aiuto {...p} avvio={aiuto} chiudi={() => setAiuto(null)} />}
     {cerco && <Cerca s={s} vai={vai} chiudi={() => setCerco(false)} />}{imp && <Importa key={String(imp.nota) + imp.file.length} iniziali={imp.file} nota={imp.nota} fai={fai} chiudi={() => setImp(null)} />}{sopra && <div className="calamita"><p>Lascia qui il file</p></div>}{avviso}</>;

@@ -4,7 +4,7 @@ Aggiornato il 30 dicembre 2026. Chi chiude un punto lo toglie da qui.
 
 ## Funziona
 
-Calcoli 2023-2026, archivio, importazioni, dichiarazione letta dal PDF, fatture con più righe, invio PEC, copia di cortesia, scadenze, progetti con preventivi, allegati e issue, assistente ✨ con dati ripuliti, app installabile sul telefono, confronto tra anni, esportazioni.
+Calcoli 2023-2026, archivio, importazioni, dichiarazione letta dal PDF, fatture con più righe, invio PEC, copia di cortesia, scadenze, guida alla dichiarazione rigo per rigo, progetti con preventivi, allegati e issue, assistente ✨ con dati ripuliti, app installabile sul telefono, confronto tra anni, esportazioni.
 
 **Non ancora provato con dati reali**: l'invio di una fattura vera al Sistema di Interscambio e di una copia di cortesia vera a un cliente. I test usano una rete finta.
 

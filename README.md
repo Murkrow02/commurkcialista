@@ -25,6 +25,7 @@ Gira sul tuo computer o sul tuo server: i dati restano tuoi.
 | | |
 |---|---|
 | **Calcola** | Imposta sostitutiva, contributi INPS, saldi, acconti, crediti e bollo, anno per anno |
+| **Guida la dichiarazione** | Per ogni rigo dei quadri del forfetario dice cosa scrivere sul sito dell'Agenzia e perché. L'invio lo fai tu |
 | **Ricorda** | Scadenze con importo, spiegazione semplice e cosa fare. Si possono aggiungere al calendario del telefono |
 | **Fattura** | Crea la fattura elettronica e la invia dalla tua PEC, sempre dopo una tua conferma |
 | **Organizza** | Progetti, preventivi e fatture collegati: vedi subito quanto resta da fatturare |

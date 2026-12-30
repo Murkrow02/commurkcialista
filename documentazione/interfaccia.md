@@ -51,6 +51,10 @@ L'elenco si filtra per progetto con `ScegliProgetto`, un menu nostro con icone e
 
 `server/spiega.ts` traduce le descrizioni del motore in parole semplici: titolo, cos'è, cosa fare. Una voce nuova nel motore va aggiunta lì. La pagina separa pagamenti e invii, file utili solo ai controlli e note del titolare. Se mancano i parametri dell'anno dopo, dice che le tasse di giugno ci saranno ma senza inventare date o importi.
 
+## Dichiarazione
+
+`guida.tsx`, indirizzo `#dichiarazione/<anno>`: non sta nel menu (`DENTRO` in `main.tsx`), si apre da Scadenze. Mostra ogni rigo dei quadri LM, RR, RX e RS con il valore da scrivere e una frase semplice. Non compila e non invia: l'Agenzia accetta solo la precompilata online o un file tecnico. Per un anno già inviato mostra accanto il valore letto dal PDF. Quando esce il modello nuovo vanno riletti ordine dei righi, righi nuovi e `LETTERE` in `server/guida.ts`: finché i parametri non hanno `istruzioni_definitive`, la pagina dice di non copiare ancora.
+
 ## Claude (✨)
 
 `aiuto.tsx`. Pulsante "Chiedi" su ogni pagina, "Spiegami" sulle scadenze, "Chiedi a Claude" nei preventivi, "Controlla tutto" in Home. Compaiono solo se esiste `/segreti/agenti.json`. Claude propone e non modifica nulla. "Vedi cosa parte" mostra il testo esatto già ripulito; per un preventivo, che ha note libere, si apre da solo prima del primo invio. Lo stato di "Controlla tutto" arriva dal server (`aiuto.parti`): in Home si vede mentre gira, anche a finestra chiusa o pagina ricaricata, e alla fine compare un avviso. Riavviare il server interrompe un controllo in corso. Le conversazioni restano finché non si ricarica la pagina.

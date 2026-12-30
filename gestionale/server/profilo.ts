@@ -12,7 +12,7 @@ const pulito = (v: unknown) => String(v ?? '').replace(/\s+/g, ' ').trim(), codi
 export const primoAnno = () => Math.min(...Object.keys(parametri).map(Number));
 export function profilo(db: Db) {
   const a = impostazione<any>(db, 'anagrafica', {}), p = impostazione<any>(db, 'profilo', null);
-  return { completo: !!p, primo_anno: primoAnno(), nome: a.nome ?? null, cognome: a.cognome ?? null, cf: a.cf ?? null, piva: a.piva ?? null, sede: a.sede ?? null, inizio_attivita: p?.inizio_attivita ?? null, ateco_2007: p?.ateco_2007 ?? null, altra_previdenza: p?.altra_previdenza ?? null, nuova_attivita: p?.nuova_attivita ?? null };
+  return { completo: !!p, primo_anno: primoAnno(), nome: a.nome ?? null, cognome: a.cognome ?? null, cf: a.cf ?? null, piva: a.piva ?? null, sede: a.sede ?? null, inizio_attivita: p?.inizio_attivita ?? null, ateco_2007: p?.ateco_2007 ?? null, ateco_2025: p?.ateco_2025 ?? null, altra_previdenza: p?.altra_previdenza ?? null, nuova_attivita: p?.nuova_attivita ?? null };
 }
 /** Dati del titolare e scelte fiscali da cui dipende ogni calcolo. Regime e cassa sono fissi: il motore non ne conosce altri. */
 export function salvaProfilo(db: Db, b: any) {
