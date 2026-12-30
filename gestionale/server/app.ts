@@ -108,7 +108,7 @@ export function crea(db: Db, doc: Documenti, o: { origine: string; web?: string;
   app.post('/api/pec', async c => {
     const b = await c.req.json<any>(); await pec.collega(b.indirizzo, b.password);
     const T = 'Prolunga la password PEC per programmi di posta'; db.prepare('DELETE FROM promemoria WHERE titolo = ? AND fatto_il IS NULL').run(T);
-    if (b.scade) { const d = new Date(oggi() + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 170); db.prepare('INSERT INTO promemoria (titolo, nota, data, link) VALUES (?, ?, ?, ?)').run(T, 'Dura 6 mesi. Nelle ultime due settimane su Aruba compare “Posticipa scadenza”. Se scade, il gestionale non invia più.', d.toISOString().slice(0, 10), 'https://webmail.pec.it/'); }
+    if (b.scade) { const d = new Date(oggi() + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 170); db.prepare('INSERT INTO promemoria (titolo, nota, data, link) VALUES (?, ?, ?, ?)').run(T, 'Dura 6 mesi. Nelle ultime due settimane nella webmail compare “Posticipa scadenza”. Se scade, il gestionale non invia più.', d.toISOString().slice(0, 10), 'https://webmail.pec.it/'); }
     return c.json({ ok: true });
   });
   app.post('/api/pec/scollega', c => { pec.scollega(); return c.json({ ok: true }); });

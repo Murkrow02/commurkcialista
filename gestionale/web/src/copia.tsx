@@ -36,7 +36,7 @@ export function CampiCopia({ c }: { c: ReturnType<typeof useCopia> }) {
 export const ultimaCopia = (s: any, id: string) => s.copie.find((x: any) => x.fattura_id === id);
 export function StatoCopia({ s, id }: { s: any; id: string }) {
   const x = ultimaCopia(s, id); if (!x) return null; const a = x.destinatario, il = giorno(new Date(x.creato_il).toLocaleDateString('sv', { timeZone: 'Europe/Rome' }));
-  const t: Record<string, string> = { in_attesa: `La copia per ${a} parte quando l’Agenzia accetta la fattura.`, in_corso: `Sto mandando la copia a ${a}.`, spedita: `Copia inviata a ${a}. Aspetto la conferma di Aruba.`, accettata: `Copia spedita al cliente, ${a}, il ${il}.`, consegnata: `Copia consegnata a ${a} il ${il}.`, incerta: `Collegamento caduto: non so se la copia per ${a} è partita.`, errore: `La copia per ${a} non è arrivata. Controlla l’indirizzo e rimandala.` };
+  const t: Record<string, string> = { in_attesa: `La copia per ${a} parte quando l’Agenzia accetta la fattura.`, in_corso: `Sto mandando la copia a ${a}.`, spedita: `Copia inviata a ${a}. Aspetto la conferma della PEC.`, accettata: `Copia spedita al cliente, ${a}, il ${il}.`, consegnata: `Copia consegnata a ${a} il ${il}.`, incerta: `Collegamento caduto: non so se la copia per ${a} è partita.`, errore: `La copia per ${a} non è arrivata. Controlla l’indirizzo e rimandala.` };
   return <p className={['errore', 'incerta'].includes(x.stato) ? 'attento' : 't'} role="status">{t[x.stato]}</p>;
 }
 export function MandaCopia({ s, fai, id, cliente, importo, chiudi }: Pick<P, 's' | 'fai'> & { id: string; cliente: string; importo: number; chiudi: () => void }) {

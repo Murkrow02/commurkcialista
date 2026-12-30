@@ -25,10 +25,10 @@ Applicazione web per fatture, incassi, F24, scadenze e documenti. I calcoli li f
 
 ## Progetti
 
-- Un progetto raccoglie preventivi, fatture, link, repository GitLab e note. Il collegamento si sceglie dentro la fattura, che si può dividere su più progetti senza superare il totale.
+- Un progetto raccoglie preventivi, fatture, link, repository e note. Il collegamento si sceglie dentro la fattura, che si può dividere su più progetti senza superare il totale.
 - Un preventivo è a ore per tariffa oppure a prezzo fisso, con voci da spuntare. Se le voci hanno le ore, il totale è la loro somma.
 - Le fatture emesse coprono i preventivi attivi dal più vecchio; le note di credito si sottraggono. Le bozze si vedono a parte finché non sono emesse. Preventivi in pausa o annullati non contano.
-- Le issue si scrivono con il solo numero se il progetto ha un repository, scegliendo il repository se sono di più, o incollando il link. Sono solo collegamenti: nessuna chiamata a GitLab.
+- Le issue si scrivono con il solo numero se il progetto ha un repository, scegliendo il repository se sono di più, o incollando il link. Sono solo collegamenti: nessuna chiamata esterna. Funziona con GitLab, anche installato in proprio, GitHub, Codeberg, Gitea, Forgejo e Bitbucket. Per Gitea e Forgejo su un dominio che non li nomina va incollato il link intero della issue.
 - La ricerca rapida si apre con ⌘K o Ctrl K.
 - I progetti non entrano nei calcoli fiscali.
 

@@ -33,7 +33,7 @@ export const aruba: Rete = {
 };
 /** L'invio è fallito di sicuro prima che il gestore prendesse in carico il messaggio? Nel dubbio la risposta è no. */
 const maiPartito = (e: any) => ['EAUTH', 'EDNS', 'ETLS', 'EENVELOPE', 'EMESSAGE'].includes(e?.code) || e?.command === 'CONN' || (Number.isInteger(e?.responseCode) && e.responseCode >= 400);
-const chiaro = (e: any) => new Error(e?.code === 'EAUTH' || e?.authenticationFailed ? 'Aruba rifiuta indirizzo o password. Con la verifica in due passaggi serve la password per programmi di posta.' : 'Non riesco a collegarmi alla PEC. Riprova tra poco.');
+const chiaro = (e: any) => new Error(e?.code === 'EAUTH' || e?.authenticationFailed ? 'La casella PEC rifiuta indirizzo o password. Con la verifica in due passaggi serve la password per programmi di posta.' : 'Non riesco a collegarmi alla PEC. Riprova tra poco.');
 
 export type Messaggio = { ricevuta: string | null; riferimento: string | null; certificata: boolean; mittente: string; testo: string; allegati: { nome: string; dati: Buffer }[] };
 /** Il messaggio dentro la busta va tenuto intero, altrimenti si perde chi l'ha scritto davvero. */

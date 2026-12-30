@@ -14,10 +14,10 @@ const esiste = (db: Db, id: unknown) => { const p = db.prepare('SELECT * FROM pr
 
 type Repo = { id: number; nome: string; url: string };
 const repoDi = (db: Db, progetto: number) => db.prepare('SELECT id, nome, url FROM progetto_repo WHERE progetto_id = ? ORDER BY ordine, id').all(progetto) as Repo[];
-/** Repository GitLab del progetto. Le issue puntano al repository, quindi se cambia indirizzo lo seguono; un repository usato non si toglie. */
+/** Repository del progetto. Le issue puntano al repository, quindi se cambia indirizzo lo seguono; un repository usato non si toglie. */
 function salvaRepo(db: Db, progetto: number, lista: unknown) {
   if (!Array.isArray(lista) || lista.length > 30) throw new Error('Repository non validi.'); const prima = repoDi(db, progetto);
-  const nuovi = lista.map((r: any) => { const url = baseRepo(testo(r?.url, 500, 'il link') ?? ''); if (!url) throw new Error('Scrivi l’indirizzo di un repository GitLab, che inizia con https://. La pagina di un gruppo non basta.'); const id = r.id ? Number(r.id) : null; if (id && !prima.some(p => p.id === id)) throw new Error('Repository non trovato: ricarica la pagina.'); return { id, url, nome: testo(r.nome, 60, 'il nome del repository')?.replace(/\s+/g, ' ') ?? nomeRepo(url) }; });
+  const nuovi = lista.map((r: any) => { const url = baseRepo(testo(r?.url, 500, 'il link') ?? ''); if (!url) throw new Error('Scrivi l’indirizzo di un repository, che inizia con https://. La pagina di un gruppo o di un utente non basta.'); const id = r.id ? Number(r.id) : null; if (id && !prima.some(p => p.id === id)) throw new Error('Repository non trovato: ricarica la pagina.'); return { id, url, nome: testo(r.nome, 60, 'il nome del repository')?.replace(/\s+/g, ' ') ?? nomeRepo(url) }; });
   nuovi.forEach((r, i) => { for (const a of nuovi.slice(0, i)) { if (a.nome.toLowerCase() === r.nome.toLowerCase()) throw new Error(`Due repository si chiamano “${r.nome}”: cambia un nome.`); if (stessaBase(a.url, r.url)) throw new Error(`“${a.nome}” e “${r.nome}” sono lo stesso repository.`); } });
   for (const p of prima) if (!nuovi.some(r => r.id === p.id)) { const { n } = db.prepare('SELECT count(*) n FROM voce_issue WHERE repo_id = ?').get(p.id) as { n: number }; if (n) throw new Error(`Non posso togliere “${p.nome}”: ${n === 1 ? 'una issue lo usa' : `${n} issue lo usano`} nei preventivi. Prima toglile dalle voci.`); db.prepare('DELETE FROM progetto_repo WHERE id = ?').run(p.id); }
   db.prepare(`UPDATE progetto_repo SET nome = char(10) || id WHERE progetto_id = ?`).run(progetto); // così due nomi si possono scambiare
@@ -58,7 +58,7 @@ export function salvaProgetto(db: Db, b: any): number {
     salvaImmagine(db, id, b.immagine); if (b.repo !== undefined) salvaRepo(db, id, b.repo); registra(db, 'progetto', { id, nome }); return id;
   })();
 }
-const vociDi = (db: Db, id: number) => (db.prepare('SELECT id, testo, minuti, fatta FROM preventivo_voci WHERE preventivo_id = ? ORDER BY ordine, id').all(id) as any[]).map(v => ({ ...v, issue: db.prepare('SELECT coalesce(i.url, r.url || ? || i.numero) link FROM voce_issue i LEFT JOIN progetto_repo r ON r.id = i.repo_id WHERE i.voce_id = ? ORDER BY i.id').pluck().all('/-/issues/', v.id) }));
+const vociDi = (db: Db, id: number) => (db.prepare('SELECT id, testo, minuti, fatta FROM preventivo_voci WHERE preventivo_id = ? ORDER BY ordine, id').all(id) as any[]).map(v => ({ ...v, issue: (db.prepare('SELECT i.url, i.numero, r.url base FROM voce_issue i LEFT JOIN progetto_repo r ON r.id = i.repo_id WHERE i.voce_id = ? ORDER BY i.id').all(v.id) as { url: string | null; numero: number; base: string }[]).map(i => i.url ?? `${pagineIssue(i.base)}/${i.numero}`) }));
 /** Elimina progetto e preventivi. Le fatture restano, solo senza progetto. Quello che sparisce rimane scritto nel registro. */
 export function eliminaProgetto(db: Db, id: unknown) {
   const p = esiste(db, id), repo = repoDi(db, p.id), preventivi = (db.prepare('SELECT * FROM preventivi WHERE progetto_id = ?').all(p.id) as any[]).map(q => ({ ...q, voci: vociDi(db, q.id) })), fatture = db.prepare('SELECT fattura_id, importo_cent FROM fattura_progetti WHERE progetto_id = ?').all(p.id);

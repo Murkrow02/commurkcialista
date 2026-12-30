@@ -36,7 +36,7 @@ Il punto di contatto è uno: `perMotore()` in `server/dati.ts` costruisce l'ingr
 | `demo.ts` | Archivio di prova con dati inventati (`npm run demo`) |
 | `calendario.ts` | Attività previste, collegamenti ai portali, file calendario |
 | `progetti.ts` | Progetti, preventivi, repository, quote delle fatture e tutti i conti derivati |
-| `issue.ts` | Regole sugli indirizzi GitLab, icone e colori ammessi. Senza dipendenze: lo importa anche l'interfaccia |
+| `issue.ts` | Regole sugli indirizzi dei repository, icone e colori ammessi. Senza dipendenze: lo importa anche l'interfaccia |
 | `esporta.ts` | Excel e ZIP |
 | `backup.ts` | Copia giornaliera del database |
 | `accesso.ts`, `password.ts` | Password, sessioni, passkey |

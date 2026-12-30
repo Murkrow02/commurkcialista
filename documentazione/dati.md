@@ -28,7 +28,7 @@ Lo schema è l'elenco `SCHEMA` in `server/db.ts`. Ogni voce è una migrazione, a
 | `inps` | Estratto conto contributivo |
 | `documenti` | File originali: impronta, tipo, anno, percorso |
 | `progetti` | Nome unico, cliente, periodo, link, note, icona e colore da un elenco ammesso |
-| `progetto_repo` | Repository GitLab del progetto: nome unico nel progetto, indirizzo di base |
+| `progetto_repo` | Repository del progetto: nome unico nel progetto, indirizzo di base |
 | `preventivi`, `preventivo_voci` | Minuti per tariffa oppure prezzo fisso; stato `attivo`, `in_pausa`, `annullato`. Voci ordinate con minuti e spunta |
 | `allegati` | File di un preventivo (`allegati.ts`): 25 MB l'uno, 200 in tutto, sempre scaricati e mai aperti come pagina. Non sono documenti fiscali. Spariscono con il preventivo o il progetto; entrano nell'esportazione completa, non in quella di un anno |
 | `voce_issue` | Issue di una voce: repository più numero, oppure link intero se non è di un repository del progetto |

@@ -19,7 +19,7 @@ Scelte già prese dal titolare. Non riproporre le alternative senza un fatto nuo
 | TypeScript eseguito da Node, SQLite, nessun framework pesante | Un utente solo, poche parti da aggiornare |
 | Progetti: elenco a schede, pagina a cruscotto, preventivi con voci, progetto scelto nella fattura | Scelti dal titolare tra varianti provate dal vivo. Niente ore lavorate, tecnologie o riunioni |
 | Le fatture coprono i preventivi dal più vecchio | Le fatture sono acconti, non corrispondono a un singolo preventivo |
-| Più repository GitLab per progetto, ognuno con un nome | Un progetto può avere app e backend separati. Solo collegamenti, nessun token |
+| Più repository per progetto, ognuno con un nome | Un progetto può avere app e backend separati. Solo collegamenti, nessun token |
 | Conservazione a norma con il servizio gratuito dell'Agenzia | Serve l'adesione sul portale. L'archivio del gestionale è una copia di lavoro, non la conservazione legale |
 
 ## Scelte fiscali

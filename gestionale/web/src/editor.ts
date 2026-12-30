@@ -44,5 +44,5 @@ const stile = HighlightStyle.define([
 export function crea(dove: HTMLElement, testo: string, cambia: (t: string) => void) {
   return new EditorView({ parent: dove, state: EditorState.create({ doc: testo, extensions: [Prec.highest(keymap.of([{ key: 'Enter', run: esciDaElenco }])), history(), indentUnit.of('\t'), EditorState.tabSize.of(4), EditorView.lineWrapping, markdown({ base: markdownLanguage, completeHTMLTags: false }), syntaxHighlighting(stile),
     keymap.of([{ key: 'Mod-b', run: comandi.grassetto }, { key: 'Mod-i', run: comandi.corsivo }, { key: 'Mod-k', run: comandi.link, stopPropagation: true }, { key: 'Tab', run: inElenco(indentMore), shift: inElenco(indentLess) }, ...defaultKeymap, ...historyKeymap]),
-    placeholder('Scrivi qui. Accetta Markdown, anche incollato da Obsidian.'), EditorView.contentAttributes.of({ 'aria-label': 'Note del preventivo', spellcheck: 'true', autocapitalize: 'sentences' }), EditorView.updateListener.of(u => { if (u.docChanged) cambia(u.state.doc.toString()); })] }) });
+    placeholder('Scrivi qui. Accetta Markdown, anche incollato.'), EditorView.contentAttributes.of({ 'aria-label': 'Note del preventivo', spellcheck: 'true', autocapitalize: 'sentences' }), EditorView.updateListener.of(u => { if (u.docChanged) cambia(u.state.doc.toString()); })] }) });
 }

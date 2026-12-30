@@ -14,7 +14,7 @@ import { leggiPdf } from '../server/pdf.ts';
 import { impostaPassword } from '../server/accesso.ts';
 import { ics } from '../server/calendario.ts';
 import { calcola } from '../server/calcolo.ts';
-import { baseRepo, unaIssue } from '../server/issue.ts';
+import { baseRepo, pagineIssue, unaIssue } from '../server/issue.ts';
 import Database from 'better-sqlite3-multiple-ciphers';
 import { execFileSync } from 'node:child_process';
 import { ibanValido } from '../server/conti.ts';
@@ -254,6 +254,13 @@ test('progetti: bozza collegata alla creazione, eliminata e ricreata dopo uno sc
   for (const salva of [false, true]) assert.equal((await n(501, salva)).status, 400); assert.equal((await n(500, false)).status, 200); assert.equal(legami(), 0, 'l’anteprima non salva');
   const b = await (await n(500, true)).json() as any; assert.deepEqual([(await p()).bozze_cent, (await p()).fatturato_cent], [500, 0]); await x.manda(b.id); await x.arriva(await dalloSdi(b.file, 'NS')); assert.equal((await x.s.post('/api/fatture/annulla-bozza', { id: b.id })).status, 200); assert.equal(legami(), 0);
   const c = await (await n(300, true)).json() as any; assert.equal(c.id, b.id); await x.manda(c.id); await x.arriva(await dalloSdi(c.file, 'RC')); assert.deepEqual([(await p()).bozze_cent, (await p()).fatturato_cent], [0, 300]); assert.equal(legami(), 1);
+});
+test('GitHub e simili: proprietario e nome, issue senza "/-/"', () => {
+  for (const h of ['github.com', 'codeberg.org', 'gitea.example.org', 'bitbucket.org']) {
+    const R = `https://${h}/finto/app`; for (const c of ['', '.git', '/issues', '/issues/7', '/tree/main/src', '/pull/3']) assert.equal(baseRepo(R + c), R, h + c);
+    assert.deepEqual(unaIssue(R + '/issues/7#nota'), { base: R, numero: 7 }); assert.equal(unaIssue(R + '/pull/3'), null); assert.equal(pagineIssue(R), R + '/issues');
+  }
+  for (const u of ['https://github.com/finto', 'https://github.com/orgs/finto/repositories']) assert.equal(baseRepo(u), null, u); assert.equal(pagineIssue('https://git.example.org/a/b'), 'https://git.example.org/a/b/-/issues'); assert.equal(baseRepo('https://nongithub.example/a/b/c'), 'https://nongithub.example/a/b/c');
 });
 test('GitLab: base del repository da qualunque indirizzo', () => {
   const R = 'https://git.example.org:8443/gruppo/sotto/app'; for (const c of ['', '/', '.git', '.git/', '/issues', '/issues/', '/issues/7', '/work_items/7', '/-/issues', '/-/issues/?state=opened', '/-/issues/7#note_5', '/-/work_items/7', '/-/boards', '/-/tree/main/issues']) assert.equal(baseRepo(R + c), R, c);
