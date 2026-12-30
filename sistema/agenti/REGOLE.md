@@ -12,6 +12,8 @@
 10. Non cambiare una regola per far tornare un totale. Se motore e documento divergono, segnalare la divergenza.
 11. Parametri e codice nuovi restano una proposta finché il titolare non li conferma.
 
+12. Il repository è pubblico: rapporti, esempi e proposte con dati veri restano nelle cartelle escluse da `.gitignore`.
+
 ## Errori tipici
 - Un'esportazione delle fatture senza le note di credito ha fatto ipotizzare imposte non dovute. Prima di dare la colpa a un calcolo, cercare il documento mancante.
 - Un credito d'imposta già maturato non era stato riportato nella dichiarazione dell'anno dopo. Controllare sempre il passaggio da RX31 a LM43.

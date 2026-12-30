@@ -14,6 +14,7 @@ Scelte già prese dal titolare. Non riproporre le alternative senza un fatto nuo
 | Incassi scritti a mano | Nessun collegamento bancario: non riproporlo |
 | Server personale raggiungibile solo da VPN | Dati privati, un solo utente |
 | **Archivio non cifrato** | La cifratura c'era ed è stata tolta: perdere la chiave è un rischio più grande della lettura su un server privato. La password serve solo per entrare |
+| Repository pubblico, con cronologia nuova | Altri possono usarlo. Dati veri solo in cartelle escluse da Git, mai in test o schermate |
 | Copia dei file con nomi leggibili | I documenti si aprono anche senza l'applicazione |
 | TypeScript eseguito da Node, SQLite, nessun framework pesante | Un utente solo, poche parti da aggiornare |
 | Progetti: elenco a schede, pagina a cruscotto, preventivi con voci, progetto scelto nella fattura | Scelti dal titolare tra varianti provate dal vivo. Niente ore lavorate, tecnologie o riunioni |

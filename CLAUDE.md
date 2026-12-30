@@ -2,6 +2,8 @@
 
 Gestionale per una partita IVA italiana: regime forfetario, gestione separata INPS, un solo utente. Calcoli, scadenze, fatture e archivio. Codice, testi e commit sono in italiano.
 
+> **Questo repository è pubblico.** Tutto ciò che entra in un commit lo legge chiunque, e toglierlo dopo non basta: resta nella cronologia e nelle copie altrui. Nella stessa cartella ci possono essere documenti e dati veri del titolare, esclusi da `.gitignore`: non devono uscire mai, nemmeno come esempio. Leggi la regola 3 prima di scrivere test, documenti, schermate o messaggi di commit.
+
 ## Dove guardare
 
 | Devi... | Leggi |
@@ -22,7 +24,13 @@ Se cambi un comportamento descritto lì, aggiorna il documento nello stesso comm
 
 1. **Originali intoccabili.** Non modificare, rinominare o cancellare nulla in `docs/`, `new/` e `archivio/documenti/`.
 2. **Mai provare sull'archivio vero.** Le prove si fanno su una copia in una cartella temporanea. Se esiste `documentazione/locale.md`, dice dove sta l'archivio vero.
-3. **Nessun dato personale nel repository**: nomi, codici fiscali, partite IVA, importi reali, clienti, progetti, indirizzi del server. Vale anche per test e messaggi di commit. `.gitignore` esclude tutto e ammette solo cartelle scelte. Prima di ogni push controlla i file aggiunti con l'elenco `sistema/privacy/sensibili.json`, se esiste, senza stamparlo.
+3. **Nessun dato sensibile nel repository, che è pubblico.**
+   - Vietati: nomi, codici fiscali, partite IVA, IBAN, email, indirizzi, clienti, progetti, **importi, date e numeri di fatture o F24 veri**, protocolli, indirizzi e dettagli del server, password e chiavi. Vale per codice, commenti, test, documenti, schermate, nomi di rami, messaggi di commit, issue e pull request.
+   - Negli esempi usa solo dati inventati da zero, mai veri "ritoccati": Mario Rossi, `RSSMRA80A01H501U`, partita IVA `12345678903`, importi tondi. Per le schermate usa `npm run demo`.
+   - Ciò che riguarda una sola installazione va in `documentazione/locale.md`, che non è versionato.
+   - Aggiungi i file per nome, mai con `git add -f`, e non allargare `.gitignore` senza chiedere. Prima del commit rileggi `git diff --cached`.
+   - Se esiste un controllo in `.git/hooks`, non saltarlo con `--no-verify`. Se blocca, togli il dato: non cambiare il controllo.
+   - Se un dato vero è già uscito, fermati e avvisa subito il titolare.
 4. **Mai inviare una fattura vera** al Sistema di Interscambio per prova. Parte solo da un clic del titolare con conferma. Nei test la rete PEC è finta.
 5. **Mai chiedere o mostrare password** e chiavi, né scriverle in log, database o chat.
 6. **Non inventare.** Ogni numero fiscale ha una fonte: file e riga, o quadro e rigo. Se un dato mancante cambia il risultato, fermati e chiedi. I calcoli si fanno con il motore o uno script, mai a mente.
