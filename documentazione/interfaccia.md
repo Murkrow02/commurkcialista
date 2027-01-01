@@ -49,6 +49,8 @@ L'elenco si filtra per progetto con `ScegliProgetto`, un menu nostro con icone e
 
 ## Scadenze
 
+In testa alla Home, sotto il prossimo pagamento, c'è il prossimo appuntamento in calendario che non è un pagamento: promemoria, invio o file da scaricare. Se non ce n'è nessuno la riga non compare.
+
 `server/spiega.ts` traduce le descrizioni del motore in parole semplici: titolo, cos'è, cosa fare. Una voce nuova nel motore va aggiunta lì. La pagina separa pagamenti e invii, file utili solo ai controlli e note del titolare. Se mancano i parametri dell'anno dopo, dice che le tasse di giugno ci saranno ma senza inventare date o importi.
 
 ## Dichiarazione
