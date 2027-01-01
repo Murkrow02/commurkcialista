@@ -161,6 +161,11 @@ test('PEC: fattura emessa solo con l’esito dell’Agenzia, mai due volte, indi
   await x.arriva(await dalloSdi(b.file, 'RC')); const f = await x.fattura(b.id); assert.equal(f.stato, 'emessa'); assert.equal(f.sdi, '12345'); assert.equal((await x.stato()).pec.sdi, 'sdi42@pec.fatturapa.it'); await x.arriva(await dalloSdi(b.file, 'NS')); assert.equal((await x.fattura(b.id)).stato, 'emessa');
   assert.equal((await x.manda(c.id)).status, 200); assert.equal(x.spedite[1]!.to, 'sdi42@pec.fatturapa.it'); await x.arriva(await dalloSdi(c.file, 'MC')); assert.equal((await x.fattura(c.id)).stato, 'emessa'); assert.equal((await x.invio(c.id)).stato, 'non_recapitata');
 });
+test('PEC: un archivio di prova non usa, non cambia e non cancella le credenziali', async () => {
+  const x = await conPec(); await x.collega(); const b = await x.bozza(), prima = readFileSync(x.file, 'utf8'); imposta(x.db, 'demo', true);
+  assert.equal((await x.stato()).pec.indirizzo, null); assert.equal((await x.manda(b.id)).status, 400); assert.equal((await x.collega()).status, 400); assert.equal((await x.s.post('/api/pec/prova', { a: 'amico@example.org' })).status, 400); assert.throws(() => x.pec.scollega(), /archivio di prova/);
+  assert.equal(x.spedite.length, 0); assert.equal(readFileSync(x.file, 'utf8'), prima);
+});
 test('PEC: nota di credito creata dall’app, inviata come una fattura, emessa solo con la ricevuta', async () => {
   const x = await conPec(); await x.collega(); const a = x.oggi.slice(0, 4), b = { id: `${a}/1`, importo_cent: 100, motivo: 'contratto', descrizione: 'Storno', data: x.oggi }, c = (k: object) => x.s.post('/api/fatture/storna', { ...b, ...k });
   const p = await (await c({})).json() as any; assert.equal(p.id, `${a}/NC1`); assert.equal(await x.fattura(p.id), undefined); assert.equal((await c({ importo_cent: 1e9 })).status, 400);

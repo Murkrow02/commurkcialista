@@ -64,19 +64,23 @@ export class Pec {
     this.db = db; this.doc = doc; this.rete = o.rete ?? aruba; this.file = o.file ?? FILE_PEC;
     db.prepare(`UPDATE invii SET stato = 'incerta' WHERE stato = 'in_corso'`).run(); // spento durante un invio: non si sa se è partito
   }
-  private conto(): Conto | null { return existsSync(this.file) ? JSON.parse(readFileSync(this.file, 'utf8')) as Conto : null; }
-  private serve(): Conto { const c = this.conto(); if (!c) throw new Error('Collega prima la PEC, in Impostazioni.'); return c; }
+  /** Un archivio di prova non legge, non scrive e non cancella mai le credenziali: una fattura inventata non deve poter partire. */
+  private diProva() { return impostazione(this.db, 'demo', false); }
+  private vera() { if (this.diProva()) throw new Error('Questo è un archivio di prova: la PEC qui non si collega.'); }
+  private conto(): Conto | null { return !this.diProva() && existsSync(this.file) ? JSON.parse(readFileSync(this.file, 'utf8')) as Conto : null; }
+  private serve(): Conto { this.vera(); const c = this.conto(); if (!c) throw new Error('Collega prima la PEC, in Impostazioni.'); return c; }
   stato() { return { indirizzo: this.conto()?.indirizzo ?? null, sdi: impostazione<string | null>(this.db, 'pec_sdi', null), letta: this.letta, guasto: this.guasto, prove: this.db.prepare(`SELECT id, destinatario, stato, creato_il FROM invii WHERE tipo = 'prova' ORDER BY id DESC LIMIT 1`).all() }; }
   invii() { return (this.db.prepare(`SELECT id, fattura_id, file, stato, creato_il, dettaglio FROM invii WHERE tipo = 'fattura' ORDER BY id DESC`).all() as any[]).map(x => ({ ...x, dettaglio: JSON.parse(x.dettaglio) })); }
   copie() { return this.db.prepare(`SELECT id, fattura_id, destinatario, stato, creato_il FROM invii WHERE tipo = 'copia' AND stato <> 'annullata' ORDER BY id DESC`).all(); }
   async collega(indirizzo: unknown, password: unknown) {
+    this.vera();
     const c = { indirizzo: String(indirizzo ?? '').trim().toLowerCase(), password: String(password ?? '') }; if (!/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/.test(c.indirizzo) || !c.password || c.password.length > 500) throw new Error('Scrivi indirizzo PEC e password.');
     const prima = this.conto(); if (prima && prima.indirizzo !== c.indirizzo && this.aperti()) throw new Error('C’è un invio in corso: aspetta la ricevuta prima di cambiare casella.');
     try { await this.rete.verifica(c); } catch (e) { throw chiaro(e); }
     mkdirSync(dirname(this.file), { recursive: true, mode: 0o700 }); writeFileSync(this.file + '.tmp', JSON.stringify(c), { mode: 0o600 }); chmodSync(this.file + '.tmp', 0o600); renameSync(this.file + '.tmp', this.file); this.guasto = null;
     if (prima?.indirizzo !== c.indirizzo) imposta(this.db, 'pec_sdi', null); registra(this.db, 'pec_collegata', { indirizzo: c.indirizzo });
   }
-  scollega() { if (this.aperti()) throw new Error('C’è un invio in corso: aspetta la ricevuta.'); rmSync(this.file, { force: true }); registra(this.db, 'pec_scollegata', {}); }
+  scollega() { this.vera(); if (this.aperti()) throw new Error('C’è un invio in corso: aspetta la ricevuta.'); rmSync(this.file, { force: true }); registra(this.db, 'pec_scollegata', {}); }
   private aperti() { return (this.db.prepare(`SELECT count(*) n FROM invii WHERE tipo = 'fattura' AND stato IN (${IN_VOLO.map(() => '?')})`).get(...IN_VOLO) as { n: number }).n; }
   /** Un invio non finito blocca ogni altra operazione sulla stessa fattura. */
   libera(fattura: string) { const x = this.db.prepare(`SELECT stato FROM invii WHERE tipo = 'fattura' AND fattura_id = ? ORDER BY id DESC LIMIT 1`).get(fattura) as { stato: string } | undefined; if (x && !FINITI.includes(x.stato)) throw new Error('Questa fattura è già stata inviata via PEC: aspetta la ricevuta.'); }

@@ -44,6 +44,7 @@ for (const [m, g, p, nome, cent, attesa] of [
 }
 creaFattura(db, new Documenti(dove, db), { cliente_id: clienti[2]!, nome: 'Storico dei prezzi', data: oggi(), righe: [{ descrizione: 'Storico dei prezzi dei fornitori', importo_cent: 60000 }, { descrizione: 'Formazione, una giornata', importo_cent: 25000 }], giorni_pagamento: 30, progetti: [{ progetto_id: progetti[2]!, importo_cent: 85000 }] }, oggi(), true);
 for (const [titolo, giorni, nota] of [['Rinnova il dominio del panificio', 12, 'Costa circa 12 € l’anno.'], ['Chiama la palestra per la nuova versione', 25, null], ['Rivedi le tariffe', 45, 'Ferme da un anno.']] as const) db.prepare('INSERT INTO promemoria (titolo, nota, data) VALUES (?, ?, ?)').run(titolo, nota, new Date(Date.now() + giorni * 864e5).toISOString().slice(0, 10));
+imposta(db, 'demo', true); // blocca la PEC: vedi pec.ts
 imposta(db, 'conferme', { [prima]: { fatture: quante[prima] ?? 0, note_credito: 0 } });
 for (const x of daScaricare(db, [prima, fine], oggi())) if (x.dal <= oggi()) imposta(db, `non_previsto:${x.id}`, true);
 for (const x of (calcola(db) as any).riconciliazione.righe) if (x.dovuto_cent > 0 && !x.versato_cent && x.scadenza && x.scadenza <= oggi()) db.prepare('INSERT INTO versamenti (data, codice, anno_rif, debito_cent) VALUES (?, ?, ?, ?)').run(x.scadenza, x.codice, x.anno_rif, x.dovuto_cent);

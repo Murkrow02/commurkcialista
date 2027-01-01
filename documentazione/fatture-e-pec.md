@@ -65,6 +65,8 @@ Un PDF per il cliente, con gli estremi di pagamento. Non ha valore fiscale e lo 
 
 In un file separato (`FILE_PEC`), in chiaro e leggibile solo dal proprietario. Mai in database, backup, esportazioni, log o risposte dell'API. Con la verifica in due passaggi Aruba richiede una "password per programmi di posta", che dura 6 mesi: il gestionale crea un promemoria.
 
+Un archivio creato con `npm run demo` ha l'impostazione `demo`: lì la PEC non si collega e non si usa, anche se sul computer c'è il file con la password.
+
 ## Fonti
 
 Specifiche tecniche di SdI, 1.8.4 fino al 10 gennaio 2027 e 1.8.5 dall'11 gennaio 2027. Allegato A, versione 1.9.1 fino al 10 gennaio 2027 e 1.10 dopo, per il file, i nomi e il contenuto delle ricevute. Fattura e nota sono state validate il 1° gennaio 2027 con gli schemi 1.2.3 e 1.2.4: tra i due cambia solo il nuovo regime RF21, che qui non serve. Si scaricano dal sito dell'Agenzia delle Entrate. Dopo una modifica all'XML, validarlo con lo schema XSD ufficiale.
