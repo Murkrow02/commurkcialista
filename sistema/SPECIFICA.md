@@ -38,6 +38,10 @@ Motore di calcolo per una sola partita IVA in regime forfetario con gestione sep
 
 10. `conferme[anno].bollo[trimestre]` = `{ elenco_a, elenco_b }`: numero di documenti letto nella pagina del bollo del portale. Prevale sulla stima; se l'elenco A non coincide con le fatture, avviso.
 
+11. `valutaRequisiti({ anno, parametri, precedente, profilo, risposte, attesa, attesaConfermata })`: controllo di inizio anno. Esito `ok`, `iva`, `dubbio`, `manca`, `fuori` o `senza_regole`. Le soglie vengono dal risultato dell'anno prima, le altre cause di esclusione dalle risposte del titolare.
+
+12. `provvisori` nei parametri dell'anno dopo: testo che dice quali valori non sono ancora ufficiali. Acconti calcolati lo stesso, con avviso e stato `PROVVISORIO`.
+
 I controlli da 7 a 9 sono stati aggiunti dopo il test blind.
 
 ## Dati

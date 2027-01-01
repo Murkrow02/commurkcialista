@@ -111,11 +111,17 @@ export function calcolaAnno({ anno, oggi, profilo, fatture, versamenti, preceden
 
   // ---- Soglie e durata dell'aliquota ridotta
   const uscita = F.soglia_uscita_immediata_euro.valore, soglia = F.soglia_anno_successivo_euro.valore;
+  // Dalla legge 242/2026 le soglie IVA sono più basse di quelle per le imposte. Negli anni prima coincidono e il parametro manca.
+  const sogliaIva = F.soglia_iva_anno_successivo_euro?.valore ?? soglia, uscitaIva = F.soglia_iva_uscita_immediata_euro?.valore ?? uscita, conIva = anno > inizio && !!precedente.regime?.iva_anno_dopo;
   if (compensiCent > uscita * 100) return bloccato(anno, [...avvisi, blocco('SOGLIA_USCITA_IMMEDIATA', `Compensi ${euro(compensiCent)} oltre ${euro(uscita * 100)}: il forfetario cessa nell’anno stesso ed è dovuta l’IVA dalle operazioni che superano il limite.`, 'Calcolare l’anno con il regime ordinario.', compensiCent - uscita * 100)]);
   let annuo = compensiCent;
   if (anno === inizio) { const gg = giorniTra(`${anno}-01-01`, `${anno}-12-31`) + 1, att = giorniTra(profilo.inizio_attivita, `${anno}-12-31`) + 1; annuo = dividi(compensiCent * gg, att); }
   const esce = annuo > soglia * 100;
   if (esce) avvisi.push({ codice: 'SOGLIA_ANNO_SUCCESSIVO', gravita: 'attenzione', messaggio: `Compensi ragguagliati ad anno ${euro(annuo)} oltre ${euro(soglia * 100)}: dal ${anno + 1} il forfetario non si applica.`, importo_cent: annuo - soglia * 100, azione: `Preparare il passaggio al regime ordinario dal 1° gennaio ${anno + 1}.` });
+  const ivaDopo = !esce && annuo > sogliaIva * 100;
+  if (ivaDopo) avvisi.push({ codice: 'SOGLIA_IVA_ANNO_SUCCESSIVO', gravita: 'attenzione', messaggio: `Compensi ragguagliati ad anno ${euro(annuo)} oltre ${euro(sogliaIva * 100)}: nel ${anno + 1} il forfetario resta per le imposte, ma le fatture vanno emesse con l’IVA.`, importo_cent: annuo - sogliaIva * 100, azione: `Non emettere fatture senza IVA dal 1° gennaio ${anno + 1}: farsi aiutare per adempimenti e liquidazioni IVA.` });
+  if (conIva) { provvisorio = true; avvisi.push({ codice: 'IVA_DOVUTA', gravita: 'errore', messaggio: `Nel ${anno - 1} è stata superata la soglia IVA: le fatture del ${anno} vanno emesse con l’IVA, che questo motore non calcola.`, importo_cent: null, azione: 'Calcolare l’IVA a parte e controllare che i compensi siano contati senza IVA.' }); }
+  else if (compensiCent > uscitaIva * 100) { provvisorio = true; avvisi.push({ codice: 'SOGLIA_IVA_IMMEDIATA', gravita: 'errore', messaggio: `Compensi ${euro(compensiCent)} oltre ${euro(uscitaIva * 100)}: è dovuta l’IVA dalle operazioni che superano il limite.`, importo_cent: compensiCent - uscitaIva * 100, azione: 'Calcolare l’IVA a parte e controllare che i compensi siano contati senza IVA.' }); }
   const ultimo = inizio + F.anni_aliquota_ridotta.valore - 1;
   if (profilo.nuova_attivita) avvisi.push(ridotta
     ? { codice: 'ALIQUOTA_RIDOTTA', gravita: anno >= ultimo ? 'attenzione' : 'info', messaggio: `Aliquota ${aliquotaImposta / 100}% fino al ${ultimo} compreso; dal ${ultimo + 1} ${F.aliquota_ordinaria_bp.valore / 100}%.`, importo_cent: null, azione: 'Conservare le prove dei requisiti di nuova attività.' }
@@ -170,6 +176,7 @@ export function calcolaAnno({ anno, oggi, profilo, fatture, versamenti, preceden
   let accontiSuccessivi = [];
   if (succOk) accontiSuccessivi = calcolaAcconti({ differenza: r.LM42, redditoInps: r.LM34_3, altraPrevidenza: profilo.altra_previdenza, succ: parametriSuccessivi });
   else { provvisorio = true; avvisi.push({ codice: 'PARAMETRI_SUCCESSIVI_ASSENTI', gravita: 'errore', messaggio: `Mancano i parametri del ${anno + 1}: acconti ${anno + 1} e scadenza del saldo ${anno} non calcolati.`, importo_cent: null, azione: `Creare parametri/${anno + 1}.json dalle fonti ufficiali.` }); }
+  if (parametriSuccessivi?.provvisori) { provvisorio = true; avvisi.push({ codice: 'PARAMETRI_SUCCESSIVI_PROVVISORI', gravita: 'info', messaggio: `Acconti ${anno + 1} e scadenza del saldo ${anno} provvisori. ${parametriSuccessivi.provvisori}`, importo_cent: null, azione: `Aggiornare parametri/${anno + 1}.json quando escono le fonti.` }); }
   if (esce && accontiSuccessivi.length) avvisi.push({ codice: 'ACCONTI_CAMBIO_REGIME', gravita: 'attenzione', messaggio: `Gli acconti ${anno + 1} sono calcolati come se il forfetario continuasse, ma dal ${anno + 1} cessa.`, importo_cent: null, azione: 'Rideterminarli secondo le regole IRPEF.' });
   const b = calcolaBollo({ anno, oggi, fatture, versamenti, parametri: P, conferme });
   avvisi.push(...b.avvisi);
@@ -197,7 +204,7 @@ export function calcolaAnno({ anno, oggi, profilo, fatture, versamenti, preceden
     saldi: { imposta: { debito_cent: r.LM46 * 100, credito_cent: r.RX31_5 * 100 }, inps: { debito_cent: r.RR7 * 100, credito_cent: r.RR8_1 * 100 } },
     accontiSuccessivi, bollo: b.bollo, scadenze, avvisi,
     spiegazioni: spiega({ r, P, coeff, aliquotaImposta, aliquotaInps, compensiCent, contributiCent, rimborsatoCent, riduzione: riduce ? compensatoCent : 0, usatoImposta, usatoInps, saldoVersato, prec, mov, anno }),
-    regime: { esce_anno_dopo: esce, compensi_ragguagliati_cent: annuo, aliquota_bp: aliquotaImposta, coefficiente_bp: coeff.bp },
+    regime: { esce_anno_dopo: esce, iva_anno_dopo: ivaDopo, compensi_ragguagliati_cent: annuo, aliquota_bp: aliquotaImposta, coefficiente_bp: coeff.bp },
   };
 }
 

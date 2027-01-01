@@ -204,12 +204,12 @@
    "nota": "anno di inizio più quattro Fonte dell’anno d’imposta 2025: da confermare con le istruzioni 2027."
   },
   "soglia_anno_successivo_euro": {
-   "valore": 85000,
-   "fonte": "ade_pf3_istruzioni_2026",
-   "riga": 2851,
-   "estratto": "a) hanno conseguito ricavi ovvero hanno percepito compensi, ragguagliati ad anno, non superiori a 85.000 euro. In caso di svolgimento di",
-   "verificato": false,
-   "nota": " Fonte dell’anno d’imposta 2025: da confermare con le istruzioni 2027."
+   "valore": 100000,
+   "fonte": "norm_l242_2026",
+   "riga": 25,
+   "estratto": "elevato a euro 100.000 »;",
+   "verificato": true,
+   "nota": "L. 242/2026 art. 1 c. 30 lett. a: solo imposte sui redditi e addizionali. Vale per chi applica il regime dal 2027, guardando l’anno prima."
   },
   "soglia_uscita_immediata_euro": {
    "valore": 100000,
@@ -218,6 +218,14 @@
    "estratto": "Inoltre, il regime forfetario cessa di avere applicazione dall’anno stesso in cui i ricavi o i compensi percepiti sono superiori a 100.000 euro",
    "verificato": false,
    "nota": " Fonte dell’anno d’imposta 2025: da confermare con le istruzioni 2027."
+  },
+  "soglia_iva_anno_successivo_euro": {
+   "valore": 85000,
+   "fonte": "norm_tuir2026_art232",
+   "riga": 733,
+   "estratto": "a) hanno conseguito ricavi ovvero hanno percepito compensi, ragguagliati ad anno, non superiori a euro 85.000;",
+   "verificato": true,
+   "nota": "Limite rimasto per l’IVA: gli esoneri dell’art. 234 valgono per i contribuenti dell’art. 232, comma 1."
   }
  },
  "acconti_imposta": {

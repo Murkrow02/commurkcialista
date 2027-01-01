@@ -1,0 +1,905 @@
+{
+ "anno": 2027,
+ "istruzioni_definitive": false,
+ "nota": "Soglie, aliquote e termini di versamento 2027 dalle norme in vigore al 1° gennaio 2027. Gli altri valori citano fonti del 2026 e sono segnati non verificati finché non escono quelle del 2027.",
+ "arrotondamento_dichiarazione": {
+  "valore": "unita_mezzo_per_eccesso",
+  "fonte": "ade_pf1_istruzioni_2026",
+  "riga": 1041,
+  "estratto": "Tutti gli importi indicati nella dichiarazione devono essere arrotondati all’unità di euro, per eccesso se la frazione decimale è uguale o su-",
+  "verificato": false,
+  "nota": "Fonte del 2026: da confermare per il 2027."
+ },
+ "forfetario": {
+  "coefficienti": {
+   "valore": [
+    {
+     "gruppo": "Industrie alimentari e delle bevande",
+     "prefissi_ateco_2007": [
+      "10",
+      "11"
+     ],
+     "coefficiente_bp": 4000
+    },
+    {
+     "gruppo": "Commercio all’ingrosso e al dettaglio",
+     "prefissi_ateco_2007": [
+      "45",
+      "462",
+      "463",
+      "464",
+      "465",
+      "466",
+      "467",
+      "468",
+      "469",
+      "471",
+      "472",
+      "473",
+      "474",
+      "475",
+      "476",
+      "477",
+      "479"
+     ],
+     "coefficiente_bp": 4000
+    },
+    {
+     "gruppo": "Commercio ambulante di prodotti alimentari e bevande",
+     "prefissi_ateco_2007": [
+      "4781"
+     ],
+     "coefficiente_bp": 4000
+    },
+    {
+     "gruppo": "Commercio ambulante di altri prodotti",
+     "prefissi_ateco_2007": [
+      "4782",
+      "4789"
+     ],
+     "coefficiente_bp": 5400
+    },
+    {
+     "gruppo": "Costruzioni e attività immobiliari",
+     "prefissi_ateco_2007": [
+      "41",
+      "42",
+      "43",
+      "68"
+     ],
+     "coefficiente_bp": 8600
+    },
+    {
+     "gruppo": "Intermediari del commercio",
+     "prefissi_ateco_2007": [
+      "461"
+     ],
+     "coefficiente_bp": 6200
+    },
+    {
+     "gruppo": "Servizi di alloggio e di ristorazione",
+     "prefissi_ateco_2007": [
+      "55",
+      "56"
+     ],
+     "coefficiente_bp": 4000
+    },
+    {
+     "gruppo": "Attività professionali, scientifiche, tecniche, sanitarie, di istruzione, finanziarie e assicurative",
+     "prefissi_ateco_2007": [
+      "64",
+      "65",
+      "66",
+      "69",
+      "70",
+      "71",
+      "72",
+      "73",
+      "74",
+      "75",
+      "85",
+      "86",
+      "87",
+      "88"
+     ],
+     "coefficiente_bp": 7800
+    },
+    {
+     "gruppo": "Altre attività economiche",
+     "prefissi_ateco_2007": [
+      "01",
+      "02",
+      "03",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "58",
+      "59",
+      "60",
+      "61",
+      "62",
+      "63",
+      "77",
+      "78",
+      "79",
+      "80",
+      "81",
+      "82",
+      "84",
+      "90",
+      "91",
+      "92",
+      "93",
+      "94",
+      "95",
+      "96",
+      "97",
+      "98",
+      "99"
+     ],
+     "coefficiente_bp": 6700
+    }
+   ],
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 2946,
+   "estratto": "Altre attività economiche 67%",
+   "verificato": false,
+   "nota": "Tabella intera nelle righe attorno; allegato 2 L. 145/2018. Codici ATECO 2007 anche dopo il passaggio ad ATECO 2025. Fonte del 2026: da confermare per il 2027."
+  },
+  "aliquota_ordinaria_bp": {
+   "valore": 1500,
+   "fonte": "norm_tuir2026_art235",
+   "riga": 736,
+   "estratto": ", pari al 15 per cento. Nel caso di imprese familiari di cui all'articolo 5, comma 4, l'imposta sostitutiva, calcolata sul reddito al lordo delle quote assegnat",
+   "verificato": true
+  },
+  "aliquota_ridotta_bp": {
+   "valore": 500,
+   "fonte": "norm_tuir2026_art235",
+   "riga": 737,
+   "estratto": "2. Al fine di favorire l'avvio di nuove attivit&agrave;, per il periodo d'imposta in cui l'attivit&agrave; &egrave; iniziata e per i quattro successivi, l'aliqu",
+   "verificato": true
+  },
+  "anni_aliquota_ridotta": {
+   "valore": 5,
+   "fonte": "norm_tuir2026_art235",
+   "riga": 737,
+   "estratto": "2. Al fine di favorire l'avvio di nuove attivit&agrave;, per il periodo d'imposta in cui l'attivit&agrave; &egrave; iniziata e per i quattro successivi, l'aliqu",
+   "verificato": true,
+   "nota": "anno di inizio più quattro"
+  },
+  "soglia_anno_successivo_euro": {
+   "valore": 100000,
+   "fonte": "norm_l242_2026",
+   "riga": 25,
+   "estratto": "elevato a euro 100.000 »;",
+   "verificato": true,
+   "nota": "L. 242/2026 art. 1 c. 30 lett. a: solo imposte sui redditi e addizionali. Vale per chi applica il regime dal 2027, guardando l’anno prima."
+  },
+  "soglia_uscita_immediata_euro": {
+   "valore": 115000,
+   "fonte": "norm_l242_2026",
+   "riga": 34,
+   "estratto": "percepiti sono superiori a euro 115.000, ai",
+   "verificato": true,
+   "nota": "L. 242/2026 art. 1 c. 30 lett. c: imposte sui redditi e addizionali."
+  },
+  "soglia_iva_anno_successivo_euro": {
+   "valore": 85000,
+   "fonte": "norm_tuir2026_art232",
+   "riga": 733,
+   "estratto": "a) hanno conseguito ricavi ovvero hanno percepito compensi, ragguagliati ad anno, non superiori a euro 85.000;",
+   "verificato": true,
+   "nota": "Limite rimasto per l’IVA: gli esoneri dell’art. 234 valgono per i contribuenti dell’art. 232, comma 1."
+  },
+  "soglia_iva_uscita_immediata_euro": {
+   "valore": 100000,
+   "fonte": "norm_l242_2026",
+   "riga": 39,
+   "estratto": "addizionali, e a euro 100.000, ai fini dell’imposta sul valore aggiunto ».",
+   "verificato": true,
+   "nota": "L. 242/2026 art. 1 c. 30 lett. c: IVA dalle operazioni che superano il limite."
+  }
+ },
+ "acconti_imposta": {
+  "percentuale_bp": {
+   "valore": 10000,
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 9399,
+   "estratto": "n è maggiore o uguale ad euro 52 l’acconto è dovuto nella misura del 100 per cento del suo ammontare.",
+   "verificato": false,
+   "nota": "Regole IRPEF estese all’imposta sostitutiva (ade_ris_93E_2019). Fonte del 2026: da confermare per il 2027."
+  },
+  "soglia_minima_euro": {
+   "valore": 52,
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 9399,
+   "estratto": "n è maggiore o uguale ad euro 52 l’acconto è dovuto nella misura del 100 per cento del suo ammontare.",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  },
+  "prima_rata_bp": {
+   "valore": 5000,
+   "fonte": "ade_ris_93E_2019",
+   "riga": 38,
+   "estratto": "del 50 per cento, anziché 40 e 60 per cento.",
+   "verificato": true
+  },
+  "prima_rata_minima_cent": {
+   "valore": 10300,
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 9402,
+   "estratto": "euro 103,00 nel qual caso lo stesso dovrà essere versato in un’unica soluzione. In particolare, il quaranta per cento dell’acconto",
+   "verificato": false,
+   "nota": "Se la prima rata non supera questo importo, versamento unico a novembre. Fonte del 2026: da confermare per il 2027."
+  }
+ },
+ "gestione_separata": {
+  "aliquota_bp": {
+   "valore": 2607,
+   "fonte": "inps_circ_8_2026",
+   "riga": 456,
+   "estratto": "Soggetti non assicurati presso altra forma di 26,07%",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  },
+  "aliquota_altra_previdenza_bp": {
+   "valore": 2400,
+   "fonte": "inps_circ_8_2026",
+   "riga": 166,
+   "estratto": "l’anno 2026, l’aliquota è confermata al 24%, così come disposto dall’articolo 1, comma 79,",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  },
+  "massimale_euro": {
+   "valore": 122295,
+   "fonte": "inps_circ_8_2026",
+   "riga": 553,
+   "estratto": "335/1995, è pari a 122.295,00 euro. Pertanto, le aliquote per il 2026 si applicano, con i criteri",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  },
+  "minimale_accredito_euro": {
+   "valore": 18808,
+   "fonte": "inps_circ_8_2026",
+   "riga": 560,
+   "estratto": "1990, n. 233, è pari a 18.808,00 euro.",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  },
+  "acconto_percentuale_bp": {
+   "valore": 8000,
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 4077,
+   "estratto": "dell’acconto IRPEF nelle istruzioni alla presente dichiarazione contenuta le aliquote previste per l’anno 2026 sull’80% del reddito di lavoro",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  },
+  "acconto_rate": {
+   "valore": 2,
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 4073,
+   "estratto": "sui redditi derivanti da partecipazioni in società estere residenti in Paesi iscritti alla gestione separata sono tenuti al versamento di due acconti di",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  },
+  "acconto_aliquote_anno_corrente": {
+   "valore": true,
+   "fonte": "inps_circ_8_2026",
+   "riga": 531,
+   "estratto": "l’anno di imposta 2026 deve essere calcolato applicando le aliquote in vigore per l’anno 2026.",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  }
+ },
+ "scadenze": {
+  "saldo_e_primo_acconto": {
+   "ordinaria": {
+    "valore": "2027-06-30",
+    "fonte": "norm_dpr435_2001_art17",
+    "riga": 126,
+    "estratto": "&egrave; effettuato entro il 30 giugno dell'anno di presentazione della dichiarazione stessa; le societ&agrave; o associazioni di cui all'articolo 5 del citato ",
+    "verificato": true
+   },
+   "forfetari": {
+    "valore": "2027-06-30",
+    "fonte": "norm_dpr435_2001_art17",
+    "riga": 126,
+    "estratto": "&egrave; effettuato entro il 30 giugno dell'anno di presentazione della dichiarazione stessa; le societ&agrave; o associazioni di cui all'articolo 5 del citato ",
+    "verificato": true,
+    "nota": "Nessuna proroga pubblicata al 1° gennaio 2027: vale il termine ordinario. Negli anni scorsi è arrivata tra maggio e giugno."
+   },
+   "differita": {
+    "valore": "2027-07-30",
+    "fonte": "norm_dpr435_2001_art17",
+    "riga": 133,
+    "estratto": "I versamenti di cui al comma 1 possono essere effettuati entro il trentesimo giorno successivo ai termini ivi previsti, maggiorando le somme da versare dello 0,",
+    "verificato": true,
+    "maggiorazione_bp": 40
+   }
+  },
+  "secondo_acconto": {
+   "valore": "2027-11-30",
+   "fonte": "norm_dpr435_2001_art17",
+   "riga": 139,
+   "estratto": "b) per la seconda rata, nel mese di novembre, ad eccezione di quella dovuta dai soggetti all'imposta sul reddito delle persone giuridiche e all'imposta regional",
+   "verificato": true
+  },
+  "secondo_acconto_imposta_rinviabile": null,
+  "dichiarazione": {
+   "valore": "2027-10-31",
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 433,
+   "estratto": "n dal 15 aprile 2026 al 2 novembre 2026 (dal momento che il 31 ottobre 2026 è sabato) se la presentazione viene effettuata per via",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  }
+ },
+ "calendario": {
+  "feste_fisse": {
+   "valore": [
+    "01-01",
+    "01-06",
+    "04-25",
+    "05-01",
+    "06-02",
+    "08-15",
+    "11-01",
+    "12-08",
+    "12-25",
+    "12-26",
+    "10-04"
+   ],
+   "fonte": "norm_l151_2025",
+   "riga": 254,
+   "estratto": "tutte le domeniche;",
+   "verificato": true,
+   "nota": "L. 260/1949 art. 2 con il 4 ottobre, in vigore dal 1° gennaio 2026. Escluse le feste soppresse o spostate (19/3, Ascensione, Corpus Domini, 29/6, 4/11): esclusione non verificata in fonte scaricata."
+  },
+  "lunedi_di_pasqua": {
+   "valore": true,
+   "fonte": "norm_l151_2025",
+   "riga": 261,
+   "estratto": "il giorno di lunedì dopo Pasqua;",
+   "verificato": true
+  },
+  "sabato_e_festivi_slittano": {
+   "valore": true,
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 597,
+   "estratto": "I termini che scadono di sabato o in un giorno festivo sono prorogati al primo giorno feriale successivo",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  },
+  "sospensione_agosto": {
+   "valore": [
+    "08-01",
+    "08-20"
+   ],
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 707,
+   "estratto": "2025, compresi i versamenti rateali, che hanno scadenza dal 1º al 20 agosto di ogni anno, possono essere effettuati entro il giorno 20 dello",
+   "verificato": false,
+   "nota": "I versamenti in scadenza dal 1° al 20 agosto si fanno entro il 20. Fonte del 2026: da confermare per il 2027."
+  }
+ },
+ "bollo": {
+  "importo_cent": {
+   "valore": 200,
+   "fonte": "ade_guida_bollo",
+   "riga": 187,
+   "estratto": "determinato un importo dovuto di 2 euro.",
+   "verificato": true
+  },
+  "soglia_cent": {
+   "valore": 7747,
+   "fonte": "ade_guida_bollo",
+   "riga": 234,
+   "estratto": "• la somma degli importi delle operazioni presenti risulta maggiore di 77,47 euro. A",
+   "verificato": true
+  },
+  "note_credito_soggette": {
+   "valore": true,
+   "fonte": "ade_consulenza_14_2020",
+   "riga": 106,
+   "estratto": "documenti, recanti addebitamenti o accreditamenti [...], ricevute e quietanze rilasciate",
+   "verificato": true,
+   "nota": "Art. 13 tariffa DPR 642/1972: “accreditamenti”. La guida sul bollo non esclude le note di credito dall’elenco B."
+  },
+  "scadenze": {
+   "valore": [
+    {
+     "trimestre": 1,
+     "data": "2027-05-31"
+    },
+    {
+     "trimestre": 2,
+     "data": "2027-09-30"
+    },
+    {
+     "trimestre": 3,
+     "data": "2027-11-30"
+    },
+    {
+     "trimestre": 4,
+     "data": "2028-02-29"
+    }
+   ],
+   "fonte": "ade_guida_bollo",
+   "riga": 390,
+   "estratto": "1° TRIMESTRE 15 aprile 30 aprile 15 maggio 31 maggio (*) (**)",
+   "verificato": true
+  },
+  "soglia_rinvio_cent": {
+   "valore": 500000,
+   "fonte": "ade_guida_bollo",
+   "riga": 407,
+   "estratto": "(*) Se l’importo dovuto per il primo trimestre non supera 5.000 euro, il versamento può essere",
+   "verificato": true,
+   "nota": "Guida di giugno 2026; soglia da DL 73/2022 art. 3 c. 4."
+  },
+  "rinvio_primo": {
+   "valore": "2027-09-30",
+   "fonte": "ade_guida_bollo",
+   "riga": 408,
+   "estratto": "eseguito entro il 30 settembre.",
+   "verificato": true
+  },
+  "rinvio_primo_e_secondo": {
+   "valore": "2027-11-30",
+   "fonte": "ade_guida_bollo",
+   "riga": 410,
+   "estratto": "versamento può essere eseguito entro il 30 novembre.",
+   "verificato": true
+  }
+ },
+ "codici": {
+  "imposta_saldo": {
+   "valore": "1792",
+   "fonte": "ade_ris_59E_2015",
+   "riga": 40,
+   "estratto": " “1792” denominato “Imposta sostitutiva sul regime forfetario - Saldo",
+   "verificato": true
+  },
+  "imposta_acconto_1": {
+   "valore": "1790",
+   "fonte": "ade_ris_59E_2015",
+   "riga": 35,
+   "estratto": " “1790” denominato “Imposta sostitutiva sul regime forfetario -",
+   "verificato": true
+  },
+  "imposta_acconto_2": {
+   "valore": "1791",
+   "fonte": "ade_ris_59E_2015",
+   "riga": 37,
+   "estratto": " “1791” denominato “Imposta sostitutiva sul regime forfetario -",
+   "verificato": true
+  },
+  "contributi": {
+   "valore": "PXX",
+   "fonte": "inps_circ_105_2025",
+   "riga": 773,
+   "estratto": "colonna 2 tramite delega di pagamento sul modello F24, esponendo come codice tributo PXX se",
+   "verificato": true
+  },
+  "contributi_altra_previdenza": {
+   "valore": "P10",
+   "fonte": "inps_circ_105_2025",
+   "riga": 775,
+   "estratto": "avvale della rateazione di cui al successivo paragrafo 4) o P10/P10R se pensionato o",
+   "verificato": true
+  },
+  "contributi_tutti": {
+   "valore": [
+    "PXX",
+    "PXXR",
+    "P10",
+    "P10R"
+   ],
+   "fonte": "inps_circ_105_2025",
+   "riga": 928,
+   "estratto": "speciali artigiani e commercianti), P10, P10R, PXX, PXXR (per gli iscritti alla Gestione separata,",
+   "verificato": true
+  },
+  "interessi_inps": {
+   "valore": "DPPI",
+   "fonte": "inps_circ_105_2025",
+   "riga": 899,
+   "estratto": "- “DPPI” nel caso dei liberi professionisti e/o lavoratori autonomi dello sport del settore",
+   "verificato": true
+  },
+  "interessi_erario": {
+   "valore": "1668",
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 675,
+   "estratto": "1668: Interessi pagamento dilazionato. Importi rateizzabili Sez. Erario",
+   "verificato": false,
+   "nota": "Fonte del 2026: da confermare per il 2027."
+  },
+  "bollo": {
+   "valore": [
+    "2521",
+    "2522",
+    "2523",
+    "2524"
+   ],
+   "fonte": "ade_guida_bollo",
+   "riga": 509,
+   "estratto": "• 2521 - Imposta di bollo sulle fatture elettroniche - primo trimestre",
+   "verificato": true
+  },
+  "bollo_accessori": {
+   "valore": [
+    "2525",
+    "2526"
+   ],
+   "fonte": "ade_guida_bollo",
+   "riga": 517,
+   "estratto": "• 2525 - Imposta di bollo sulle fatture elettroniche - sanzioni",
+   "verificato": true
+  },
+  "iva_mensile": {
+   "valore": [
+    "6001",
+    "6002",
+    "6003",
+    "6004",
+    "6005",
+    "6006",
+    "6007",
+    "6008",
+    "6009",
+    "6010",
+    "6011",
+    "6012"
+   ],
+   "fonte": "ade_codici_iva",
+   "riga": 164,
+   "estratto": "Versamento IVA mensile Settembre",
+   "verificato": true
+  },
+  "sanzioni": {
+   "valore": [
+    "8911"
+   ],
+   "fonte": "ade_codice_8911",
+   "riga": 91,
+   "estratto": "SANZIONI PECUNIARIE PER ALTRE VIOLAZIONI TRIBUTARIE RELATIVE ALLE IMPOSTE SUI REDDITI ALLE IMPOSTE SOSTITUTIVE ALL'IRAP E ALL'IVA",
+   "verificato": true
+  }
+ },
+ "convenzioni": {
+  "giorni_allerta_incasso": {
+   "valore": 60,
+   "fonte": null,
+   "riga": null,
+   "verificato": false,
+   "nota": "Convenzione del motore: segnala le fatture senza data di incasso emesse negli ultimi giorni dell’anno."
+  },
+  "fine_acconti_tardivi": {
+   "valore": "04-30",
+   "fonte": null,
+   "riga": null,
+   "verificato": false,
+   "nota": "Convenzione: contributi con anno di riferimento X versati nell’anno X+1 entro questa data sono acconti tardivi, dopo sono saldo."
+  }
+ },
+ "fonti_righi": {
+  "LM22_3": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3032,
+   "estratto": "Nella colonna 3 del rigo LM22 va indicato l’ammontare dei ricavi e compensi percepiti (art. 1 comma 64 legge 190/2014)."
+  },
+  "LM22_5": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3045,
+   "estratto": "Nel rigo LM22, colonna 5, va indicato il reddito relativo all’attività, determinato moltiplicando l’importo dei componenti positivi indicato al"
+  },
+  "LM34_3": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3074,
+   "estratto": "Nel rigo LM34, colonna 3 (reddito lordo), va indicato il reddito lordo, dato dalla somma degli importi dei redditi relativi alle singole"
+  },
+  "LM35_1": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3090,
+   "estratto": "Nel rigo LM35 (contributi previdenziali e assistenziali), in colonna 1, va indicato l’ammontare dei contributi previdenziali e assi-"
+  },
+  "LM35_2": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 2807,
+   "estratto": "Nella colonna 2, deve essere indicato l’importo dei predetti contributi che trova capienza nel reddito indicato nel rigo LM6."
+  },
+  "LM36": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3101,
+   "estratto": "Nel rigo LM36, (reddito netto), va indicata la differenza tra l’importo di rigo LM34, colonna 3, e l’importo di rigo LM35, colonna 2."
+  },
+  "LM38": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3127,
+   "estratto": "Nel rigo LM38 (reddito al netto delle perdite soggetto ad imposta sostitutiva) va indicata la differenza tra l’importo indicato nel rigo"
+  },
+  "LM39": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3135,
+   "estratto": "Nel rigo LM39 (imposta sostitutiva), va indicata l’imposta sostitutiva pari al 15 per cento (ovvero pari al 5 per cento, nel caso sia"
+  },
+  "LM42": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3296,
+   "estratto": "LM11 + LM39 - LM40, col. 41 – LM41"
+  },
+  "LM43": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3306,
+   "estratto": "Nel rigo LM43 (eccedenza d’imposta risultante dalla precedente dichiarazione), va indicato l’importo di colonna 5 del rigo RX31 del"
+  },
+  "LM44": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3321,
+   "estratto": "Nel rigo LM44 (eccedenza d’imposta risultante dalla precedente dichiarazione compensata nel modello F24), va indicata la parte"
+  },
+  "LM45_2": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3333,
+   "estratto": "Nella colonna 2 va indicata la somma degli acconti versati (considerando eventuali versamenti integrativi), ricavabili dalla colonna “Importi"
+  },
+  "LM46": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3347,
+   "estratto": "LM42 – LM43 + LM44 – LM45, col. 2"
+  },
+  "LM47": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3355,
+   "estratto": "Se il risultato è negativo, tale importo va indicato nel rigo LM47, colonna 1 (imposta a credito). Tale eccedenza è utilizzabile in compen-"
+  },
+  "LM49": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3363,
+   "estratto": "Nel rigo LM49 va indicata l’eventuale eccedenza dei contributi previdenziali ed assistenziali data dalla differenza tra gli importi indicati in"
+  },
+  "RX31_1": {
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 11294,
+   "estratto": "n rigo RX31 (Imposta sostitutiva dei soggetti che aderiscono al regime di vantaggio per l’imprenditoria giovanile e lavoratori"
+  },
+  "RX31_2": {
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 11326,
+   "estratto": "n rigo RX31(Imposta sostitutiva dei soggetti che aderiscono al regime di vantaggio per l’imprenditoria giovanile e lavoratori in"
+  },
+  "RX31_3": {
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 11335,
+   "estratto": "Nella colonna 3, “Eccedenza di versamento a saldo”, va indicato, l’importo eventualmente versato in eccedenza rispetto alla somma"
+  },
+  "RX31_4": {
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 11345,
+   "estratto": "Nella colonna 4, “Credito di cui si chiede il rimborso”, va indicato il credito di cui si chiede il rimborso. Si ricorda che non può essere"
+  },
+  "RX31_5": {
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 11348,
+   "estratto": "Nella colonna 5, “Credito da utilizzare in compensazione e/o in detrazione”, va indicato il credito da utilizzare in compensazione con"
+  },
+  "RR5_11": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3049,
+   "estratto": "n a colonna 11, il reddito imponibile previdenziale. L’imponibile da indicare è il reddito sul quale calcolare il contributo della Gestione se-"
+  },
+  "RR5_15": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3068,
+   "estratto": "n a colonna 15, il contributo dovuto; l’importo del contributo dovuto deve essere calcolato applicando l’aliquota indicata nella colonna 14"
+  },
+  "RR5_16": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3070,
+   "estratto": "n a colonna 16, inserire gli importi versati in acconto con il mod. F24 per il periodo di imposta 2025;"
+  },
+  "RR6_1": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3103,
+   "estratto": " a colonna 1 il totale dei contributi dovuti riportati nella colonna 15 – l’importo della colonna 18 del rigo RR5 dei vari moduli compilati;"
+  },
+  "RR6_2": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3104,
+   "estratto": " a colonna 2 il totale degli acconti versati riportati nella colonna 16 del rigo RR5 dei vari moduli compilati."
+  },
+  "RR7": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3105,
+   "estratto": "Nel rigo RR7 deve essere riportato il contributo a debito dato dalla seguente operazione: colonne 1 – colonna 2 del rigo RR6 se uguale"
+  },
+  "RR8_1": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3108,
+   "estratto": " in colonna 1 il contributo a credito. Deve essere riportato, in valore assoluto, il risultato dato dalla seguente operazione: colonna 1 rigo"
+  },
+  "RR8_2": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3111,
+   "estratto": " in colonna 2 il credito valorizzato in tale colonna deve essere utilizzato in compensazione esclusivamente con modello F24 con l’indi-"
+  },
+  "RR8_3": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3112,
+   "estratto": "cazione dell’anno 2025 e in colonna 3 il credito del presente anno che deve essere richiesto a rimborso con specifica istanza da pre-"
+  },
+  "RR12_1": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3177,
+   "estratto": "n Colonna 1: totale contributi a debito alla GS: deve essere riportato il totale dei contributi dovuti indicati nella sezione II rigo RR5"
+  },
+  "RR12_2": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3179,
+   "estratto": "n Colonna 2: totale contributi a debito: deve essere riportato il totale dei contributi dovuti indicati nelle sezioni II rigo RR7 e sezione III"
+  },
+  "RR12_3": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3181,
+   "estratto": "n Colonna 3: totale contributi a credito: deve essere riportato il totale dei contributi a credito indicati nelle sezioni II rigo RR8 campo"
+  },
+  "RR12_4": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3183,
+   "estratto": "n Colonna 4: totale contributi a credito da utilizzare in compensazione in F24: deve essere riportato importo del credito di colonna"
+  },
+  "RR12_5": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3185,
+   "estratto": "n Colonna 5: totale contributi a credito di cui si chiede il rimborso: deve essere riportato importo del credito di colonna 3 da chiedere"
+  },
+  "RR12_6": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3189,
+   "estratto": "n Colonna 6: Credito anno precedente in compensazione”: deve essere riportato il totale dei contributi a credito delle sezioni II del"
+  },
+  "RR12_7": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3192,
+   "estratto": "n Colonna 7: totale delle sezioni II e III del credito anno precedente di cui si chiede il rimborso."
+  },
+  "RR12_8": {
+   "fonte": "ade_pf2_istruzioni_2026",
+   "riga": 3193,
+   "estratto": "n Colonna 8: totale delle sezioni II e III del credito anno precedente in compensazione Credito anno precedente compensato in"
+  }
+ },
+ "fonti_regole": {
+  "cassa": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3018,
+   "estratto": "Nel regime in esame, i ricavi ed i compensi vengono imputati al periodo d’imposta sulla base del cd. “principio di cassa”, e cioè in consi-"
+  },
+  "base_inps": {
+   "fonte": "inps_circ_105_2025",
+   "riga": 444,
+   "estratto": "degli importi in dicati nel rigo LM34, colonna 2 (reddito lordo, Gestione separata autonomi –"
+  },
+  "contributi_restituiti": {
+   "fonte": "ade_pf3_istruzioni_2026",
+   "riga": 3097,
+   "estratto": "Gli eventuali contributi previdenziali versati e dedotti in anni precedenti, in costanza del regime forfetario, e restituiti dall’ente previdenziale,"
+  },
+  "regole_irpef_acconti": {
+   "fonte": "ade_ris_93E_2019",
+   "riga": 71,
+   "estratto": "• all’imposta sostitutiva delle imposte sui redditi e dell’IRAP dovuta dai"
+  },
+  "f24_importi_interi": {
+   "fonte": "ade_pf1_istruzioni_2026",
+   "riga": 599,
+   "estratto": "Gli importi delle imposte che scaturiscono dalla dichiarazione devono essere versati arrotondati all’unità di euro, così come determinati"
+  },
+  "ragguaglio": {
+   "fonte": "ade_circ_32E_2023",
+   "riga": 1119,
+   "estratto": "ricavi o percepiscono compensi per un ammontare, ragguagliato ad anno, superiore a"
+  }
+ },
+ "requisiti": {
+  "personale_euro": {
+   "valore": 20000,
+   "fonte": "norm_tuir2026_art232",
+   "riga": 734,
+   "estratto": "b) hanno sostenuto spese per un ammontare complessivamente non superiore a euro 20.000 lordi per lavoro accessorio di cui all'",
+   "verificato": true
+  },
+  "lavoro_dipendente_euro": {
+   "valore": 35000,
+   "fonte": "norm_l242_2026",
+   "riga": 43,
+   "estratto": "a euro 35.000.",
+   "verificato": true,
+   "nota": "L. 242/2026 art. 1 c. 31: solo per il 2027. Il limite dell’art. 233, comma 1, lettera f) è 30.000 euro."
+  },
+  "fonti": {
+   "regimi_speciali": {
+    "fonte": "norm_tuir2026_art233",
+    "riga": 733,
+    "estratto": "a) le persone fisiche che si avvalgono di regimi speciali ai fini dell'imposta sul valore aggiunto o di regimi forfetari di determinazione del reddito;"
+   },
+   "residenza": {
+    "fonte": "norm_tuir2026_art233",
+    "riga": 734,
+    "estratto": "b) i soggetti non residenti, a eccezione di quelli che sono residenti in uno degli Stati membri dell'Unione europea o in uno Stato aderente all'Accordo sullo Sp"
+   },
+   "immobili_e_mezzi": {
+    "fonte": "norm_tuir2026_art233",
+    "riga": 737,
+    "estratto": "c) i soggetti che in via esclusiva o prevalente effettuano cessioni di fabbricati o porzioni di fabbricato, di terreni edificabili di cui all'articolo 37, comma"
+   },
+   "partecipazioni": {
+    "fonte": "norm_tuir2026_art233",
+    "riga": 742,
+    "estratto": "d) gli esercenti attivit&agrave; d'impresa, arti o professioni che partecipano, contemporaneamente all'esercizio dell'attivit&agrave;, a societ&agrave; di perso"
+   },
+   "datore_di_lavoro": {
+    "fonte": "norm_tuir2026_art233",
+    "riga": 743,
+    "estratto": "e) le persone fisiche la cui attivit&agrave; sia esercitata prevalentemente nei confronti di datori di lavoro con i quali sono in corso rapporti di lavoro o era"
+   },
+   "lavoro_dipendente": {
+    "fonte": "norm_tuir2026_art233",
+    "riga": 744,
+    "estratto": "f) i soggetti che nell'anno precedente hanno percepito redditi di lavoro dipendente e redditi assimilati a quelli di lavoro dipendente, di cui rispettivamente a"
+   },
+   "personale": {
+    "fonte": "norm_tuir2026_art232",
+    "riga": 734,
+    "estratto": "b) hanno sostenuto spese per un ammontare complessivamente non superiore a euro 20.000 lordi per lavoro accessorio di cui all'"
+   },
+   "compensi": {
+    "fonte": "norm_tuir2026_art232",
+    "riga": 733,
+    "estratto": "a) hanno conseguito ricavi ovvero hanno percepito compensi, ragguagliati ad anno, non superiori a euro 85.000;"
+   },
+   "uscita": {
+    "fonte": "norm_tuir2026_art238",
+    "riga": 732,
+    "estratto": "1. Il regime forfetario cessa di avere applicazione a partire dall'anno successivo a quello in cui viene meno taluna delle condizioni di cui all'articolo 232, c"
+   }
+  }
+ },
+ "provvisori": "Aliquote e massimale INPS sono quelli del 2026 fino alla circolare 2027, attesa a febbraio. Le scadenze non contano eventuali proroghe."
+}

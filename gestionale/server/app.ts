@@ -18,6 +18,7 @@ import { conti, eliminaConto, salvaConto } from './conti.ts';
 import { FRASE_MC, datiCopia, oggettoCopia, pdfCopia, testoCopia } from './copia.ts';
 import { collegaFattura, eliminaPreventivo, eliminaProgetto, progetti, salvaPreventivo, salvaProgetto, segnaVoce, immagine } from './progetti.ts';
 import { profilo, salvaProfilo } from './profilo.ts';
+import { requisiti, salvaRequisiti } from './requisiti.ts';
 import { Aiuto } from './aiuto.ts';
 import { Allegati } from './allegati.ts';
 import { dirname } from 'node:path';
@@ -53,13 +54,13 @@ export function crea(db: Db, doc: Documenti, o: { origine: string; web?: string;
   app.post('/api/passkey/elimina', async c => { const { id } = await c.req.json<any>(); db.prepare('DELETE FROM passkey WHERE id = ?').run(String(id)); registra(db, 'passkey_eliminata', { id }); return c.json({ ok: true }); });
 
   const anni = () => { const i = impostazione<any>(db, 'profilo', null)?.inizio_attivita?.slice(0, 4), f = +oggi().slice(0, 4), a = +(i ?? f); return Array.from({ length: f - a + 1 }, (_, k) => a + k); };
-  app.get('/api/stato', c => c.json({
-    profilo: profilo(db), aiuto: aiuto.stato(), dichiarazioni: (db.prepare('SELECT anno, presentata_il, integrativa, righi FROM dichiarazioni ORDER BY anno').all() as any[]).map(d => ({ ...d, righi: JSON.parse(d.righi) })), oggi: oggi(), norme: ultimoControlloNorme(), calcolo: calcola(db), attivita: daScaricare(db, anni(), oggi()), collegamenti: collegamenti(oggi()), pec: pec.stato(), invii: pec.invii(), copie: pec.copie(), copia_cliente: impostazione(db, 'copia_cliente', false), conti: conti(db), progetti: progetti(db, oggi()), promemoria: db.prepare('SELECT * FROM promemoria ORDER BY data IS NULL, data, id').all(),
+  app.get('/api/stato', c => { const calcolo = calcola(db); return c.json({
+    profilo: profilo(db), aiuto: aiuto.stato(), dichiarazioni: (db.prepare('SELECT anno, presentata_il, integrativa, righi FROM dichiarazioni ORDER BY anno').all() as any[]).map(d => ({ ...d, righi: JSON.parse(d.righi) })), oggi: oggi(), norme: ultimoControlloNorme(), calcolo, requisiti: requisiti(db, calcolo), attivita: daScaricare(db, anni(), oggi()), collegamenti: collegamenti(oggi()), pec: pec.stato(), invii: pec.invii(), copie: pec.copie(), copia_cliente: impostazione(db, 'copia_cliente', false), conti: conti(db), progetti: progetti(db, oggi()), promemoria: db.prepare('SELECT * FROM promemoria ORDER BY data IS NULL, data, id').all(),
     fatture: db.prepare('SELECT f.*, c.nome cliente, d.tipo documento_tipo FROM fatture f LEFT JOIN clienti c ON c.id = f.cliente_id LEFT JOIN documenti d ON d.id = f.documento_id ORDER BY f.data DESC, f.id DESC').all().map((f: any) => ({ ...f, pagamento: undefined, righe: f.righe ? JSON.parse(f.righe) : null })),
     versamenti: db.prepare('SELECT * FROM versamenti ORDER BY data DESC, id').all(), inps: db.prepare('SELECT * FROM inps ORDER BY anno').all(),
     documenti: db.prepare('SELECT id, nome, tipo, anno, periodo, dimensione, caricato_il FROM documenti ORDER BY anno DESC, tipo, nome').all(), conferme: impostazione(db, 'conferme', {}),
     clienti: clienti(db), prossima: prossimoNumero(db, +oggi().slice(0, 4)), passkey: db.prepare('SELECT id, nome, creata_il FROM passkey').all(),
-  }));
+  }); });
   app.post('/api/fatture/incasso', async c => {
     const { id, data } = await c.req.json<{ id: string; data: string | null }>(), f = db.prepare('SELECT data, data_incasso FROM fatture WHERE id = ?').get(id) as { data: string; data_incasso: string | null } | undefined;
     if (!f) throw new Error('Fattura non trovata.'); const d = data === null ? null : dataIso(String(data)); if (d && d > oggi()) throw new Error('La data di incasso è nel futuro.');
@@ -72,6 +73,7 @@ export function crea(db: Db, doc: Documenti, o: { origine: string; web?: string;
     db.transaction(() => { db.prepare('UPDATE fatture SET nome = ?, descrizione = ? WHERE id = ?').run(nome, riga, String(b.id)); registra(db, 'testo_fattura', { id: b.id, prima: { nome: f.nome, descrizione: f.descrizione }, dopo: { nome, descrizione: riga } }); })(); return c.json({ ok: true });
   });
   app.post('/api/profilo', async c => { salvaProfilo(db, await c.req.json()); return c.json({ ok: true }); });
+  app.post('/api/requisiti', async c => { salvaRequisiti(db, await c.req.json()); return c.json({ ok: true }); });
   app.post('/api/aiuto/anteprima', async c => c.json(aiuto.anteprima(await c.req.json())));
   app.post('/api/aiuto/controlla', c => c.json(aiuto.controlla()));
   app.post('/api/aiuto/ripulisci', async c => c.json(aiuto.ripulisci((await c.req.json<any>()).testo)));

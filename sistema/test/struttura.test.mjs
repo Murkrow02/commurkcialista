@@ -29,7 +29,10 @@ test('ogni parametro verificato cita una riga esistente della fonte', () => {
   assert.ok(n > 200);
 });
 
-test('non esiste il 2027', () => assert.ok(!existsSync(new URL('parametri/2027.json', radice))));
+test('2027: i valori presi da fonti del 2026 non risultano verificati, e non esiste il 2028', () => {
+  const visita = o => { if (!o || typeof o !== 'object') return; if ('valore' in o && /^(ade|inps)_.*_2026$/.test(o.fonte ?? '')) assert.equal(o.verificato, false, o.estratto); Object.values(o).forEach(visita); };
+  visita(P[2027]); assert.ok(P[2027].provvisori); assert.equal(P[2027].istruzioni_definitive, false); assert.ok(!existsSync(new URL('parametri/2028.json', radice)));
+});
 
 test('ogni rigo ha una spiegazione con fonte e riga', () => {
   for (const a of [2023, 2024, 2025]) {

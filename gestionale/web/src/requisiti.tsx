@@ -1,0 +1,41 @@
+import { type FormEvent } from 'react';
+import { Check, ExternalLink, Upload } from 'lucide-react';
+import { api, euro, giornoLungo, type P } from './comuni.tsx';
+
+const PORTALE = 'https://ivaservizi.agenziaentrate.gov.it/portale/', LEGGE = 'https://www.gazzettaufficiale.it/eli/gu/2026/12/30/302/so/48/sg/pdf', TESTO = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art';
+/** Una frase per Home e per la cima della pagina. */
+export const esitoRequisiti = (r: any): [string, string] => ({
+  ok: [`Nel ${r.anno} puoi restare nel forfettario`, 'Le fatture ci sono tutte e nessuna risposta ti esclude.'],
+  iva: [`Nel ${r.anno} resti nel forfettario, ma con l’IVA`, `Nel ${r.anno - 1} hai superato ${euro(r.soglie?.iva, true)}. Le tue tasse non cambiano regime, ma le fatture vogliono l’IVA e questo gestionale non la sa fare: fatti aiutare prima di emetterne una.`],
+  fuori: [`Nel ${r.anno} il forfettario non vale più`, 'Almeno un punto qui sotto ti esclude. Prima di emettere altre fatture parlane con un commercialista.'],
+  dubbio: ['C’è qualcosa da chiarire', 'Finché resta un dubbio non posso dirti se puoi restare nel forfettario.'],
+  manca: [`Controlla se nel ${r.anno} puoi restare nel forfettario`, 'Servono pochi minuti: le fatture dell’anno scorso e otto domande.'],
+  senza_regole: [`Le regole ${r.anno} non sono ancora caricate`, 'Il controllo si apre quando ci sono: dipende dalla legge di bilancio.'],
+} as Record<string, [string, string]>)[r.esito]!;
+const STATO: Record<string, string> = { fuori: 'Ti esclude dal forfettario', dubbio: 'Da chiarire', iva: 'Serve l’IVA in fattura' };
+const Stato = ({ v }: { v: string }) => STATO[v] ? <p className={v === 'fuori' ? 'errore' : 'attento'}><strong>{STATO[v]}.</strong></p> : null;
+
+/** Controllo di inizio anno: fatture complete, incassi, requisiti del forfetario. */
+export function Requisiti(p: P) {
+  const { s, fai } = p, r = s.requisiti; if (!r) return <><div className="testa apre"><div><h1>Controllo di inizio anno</h1><p className="t">Si fa dal secondo anno di attività: guarda com’è andato quello prima.</p></div></div></>;
+  const prima = r.anno - 1, k = r.conteggi, fatto = !!r.quando, [titolo, sotto] = esitoRequisiti(r), P = r.punti;
+  const salva = (ev: FormEvent<HTMLFormElement>) => { ev.preventDefault(); const d = new FormData(ev.currentTarget), n = (x: string) => { const t = String(d.get(x)).trim(); return /^\d{1,5}$/.test(t) ? +t : null; }; void fai(() => api('requisiti', { anno: r.anno, fatture: n('fatture'), note_credito: n('note_credito'), attesa: d.get('attesa') === 'si', risposte: Object.fromEntries(r.domande.map((x: any) => [x.codice, d.get(x.codice)])) }), 'Controllo salvato').then(ok => { if (ok) scrollTo({ top: 0, behavior: 'smooth' }); }); };
+  return <><div className="testa apre"><div><h1>{titolo}</h1><p className="t">{sotto}{fatto && ` Hai risposto il ${giornoLungo(r.quando)}.`}</p></div></div>
+    {r.esito !== 'senza_regole' && <form className="pila" onSubmit={salva}>
+      <section className="blocco"><div><h2>Le fatture del {prima} ci sono tutte?</h2><p className="t">Apri il portale, guarda le fatture emesse dal 1° gennaio al 31 dicembre {prima} e scrivi quante sono. Conta a parte le note di credito.</p></div>
+        <div><a className="btn vetro" href={PORTALE} target="_blank" rel="noreferrer"><ExternalLink />Apri Fatture e Corrispettivi</a></div>
+        <div className="coppia"><label>Fatture sul portale<input name="fatture" inputMode="numeric" pattern="\d{1,5}" title="Un numero, per esempio 12" defaultValue={k.confermate?.fatture ?? ''} required autoComplete="off" /></label><label>Note di credito sul portale<input name="note_credito" inputMode="numeric" pattern="\d{1,5}" title="Un numero. Se non ce ne sono, 0" defaultValue={k.confermate?.note_credito ?? ''} required autoComplete="off" /></label></div>
+        <p className="t">Qui ho {k.fatture} {k.fatture === 1 ? 'fattura' : 'fatture'} e {k.note_credito} {k.note_credito === 1 ? 'nota' : 'note'} di credito.</p>
+        {k.bozze > 0 && <p className="attento">{k.bozze === 1 ? `Una fattura del ${prima} non è ancora stata inviata` : `${k.bozze} fatture del ${prima} non sono ancora state inviate`}: qui non è contata.</p>}
+        {P.documenti === 'dubbio' && <><ul className="righe errore">{r.blocchi.map((x: string) => <li key={x}>{x}</li>)}</ul><div><button type="button" className="btn vetro" onClick={() => p.importa(`Scegli gli XML del ${prima} che mancano, o l’elenco scaricato dal portale.`)}><Upload />Importa le fatture</button></div></>}</section>
+      {r.attesa.length > 0 && <section className="blocco"><div><h2>Queste sono ancora da incassare?</h2><p className="t">Conta il giorno in cui arrivano i soldi. Se una ti è stata pagata entro il 31 dicembre {prima}, apri la fattura e scrivi la data.</p></div>
+        <ul className="note">{r.attesa.map((f: any) => <li key={f.id}><div><strong>{f.nome ?? `Fattura ${f.id}`}</strong><p className="t">{f.id}{f.cliente ? `, ${f.cliente}` : ''} · <span className="num">{euro(f.importo_cent)}</span></p></div><button type="button" className="btn vetro" onClick={() => p.vai(`fatture/${f.id}`)}>Apri</button></li>)}</ul>
+        <label className="spunta"><input type="checkbox" name="attesa" value="si" defaultChecked={r.attesa_confermata} required /><span>Sì, al 31 dicembre {prima} non erano state pagate</span></label></section>}
+      <section className="blocco"><div><h2>Quanto hai incassato</h2><p className="t">Lo so già dalle tue fatture.</p></div>{r.compensi_cent === null ? <p className="attento">Prima va sistemato il {prima}: finché il calcolo è fermo non posso confrontarlo con i limiti.</p> : <><p className="grande medio">{euro(r.compensi_cent)}</p><p className="t">{r.compensi_cent > r.soglie.imposte ? `Hai superato ${euro(r.soglie.imposte, true)}, il limite per restare nel forfettario.` : `Il limite per restare nel forfettario è ${euro(r.soglie.imposte, true)}. Fino a ${euro(r.soglie.iva, true)} non metti l’IVA in fattura.`}{String(s.profilo.inizio_attivita).startsWith(`${prima}-`) && !String(s.profilo.inizio_attivita).endsWith('-01-01') ? ` Hai iniziato durante il ${prima}, quindi l’importo è riportato a un anno intero, come chiede la legge.` : ''}</p></>}<Stato v={P.compensi} />
+        {r.ridotta !== null && <p>{r.ridotta ? `Nel ${r.anno} la tua imposta resta al 5%.` : `Nel ${r.anno} la tua imposta passa al 15%: i primi cinque anni sono finiti.`}</p>}</section>
+      <section className="blocco"><div><h2>Le domande sul {prima}</h2><p className="t">Valgono per il {r.anno} e le chiede la legge. Se non sei sicuro scegli “Non lo so”.</p></div>
+        {r.domande.map((x: any) => <div className="domanda" key={x.codice}><label>{x.testo}<select name={x.codice} defaultValue={r.risposte[x.codice] ?? ''} required aria-describedby={`aiuto-${x.codice}`}><option value="">Scegli</option>{x.scelte.map(([v, t]: [string, string]) => <option key={v} value={v}>{t}</option>)}</select></label><p className="t piccolo" id={`aiuto-${x.codice}`}>{x.aiuto}</p><Stato v={P[x.codice]} /></div>)}
+        {r.previdenza_da_rivedere && <p className="attento">Hai detto di avere uno stipendio o una pensione, ma nei tuoi dati risulta che non hai altri contributi. Controlla in Impostazioni: cambia l’aliquota INPS.</p>}
+        <div className="riga"><button className="btn"><Check />{fatto ? 'Salva le modifiche' : 'Salva e dimmi com’è andata'}</button></div></section></form>}
+    {r.esito !== 'senza_regole' && <details className="blocco"><summary>Su quali leggi si basa</summary><ul className="righe"><li><a href={`${TESTO}232`} target="_blank" rel="noreferrer">Testo unico delle imposte sui redditi, articolo 232</a>: limiti di incassi e di spese per il personale.</li><li><a href={`${TESTO}233`} target="_blank" rel="noreferrer">Articolo 233</a>: chi è escluso.</li><li><a href={`${TESTO}238`} target="_blank" rel="noreferrer">Articolo 238</a>: quando si esce.</li>{r.anno === 2027 && <li><a href={LEGGE} target="_blank" rel="noreferrer">Legge di bilancio 2027</a>, articolo 1, commi 30 e 31: nuovi limiti. Normattiva può mostrare ancora il testo precedente.</li>}</ul><p className="t">È un controllo fatto in casa, non un parere: nei casi dubbi decide un commercialista.</p></details>}</>;
+}

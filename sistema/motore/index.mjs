@@ -2,6 +2,7 @@ import { calcolaAnno } from './anno.mjs';
 import { riconciliaF24 } from './riconcilia.mjs';
 
 export { calcolaAnno, riconciliaF24 };
+export { RISPOSTE, valutaRequisiti } from './requisiti.mjs';
 
 /** Segnala i righi della dichiarazione presentata diversi dal calcolo. I crediti che ne derivano dipendono dall'integrativa. */
 function confrontaDichiarato(r, conferme, prima) {

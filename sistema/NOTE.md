@@ -49,6 +49,25 @@ Per rigenerare i parametri: `python3 parametri/genera.py`. Lo script si ferma se
 
 Per il 2026 si citano le istruzioni 2026 (anno d’imposta 2025). Le definitive del 2027 non esistono ancora: ogni calcolo del 2026 esce PROVVISORIO.
 
+## Parametri 2027 e soglie nuove
+
+Dal 2027 il forfetario sta negli articoli 232-243 del testo unico delle imposte sui redditi (D.Lgs. 117/2026), modificati dalla legge 242/2026, articolo 1, commi 30 e 31.
+
+| Regola | Valore | Fonte |
+|---|---|---|
+| Permanenza, imposte e addizionali | 100.000 € | `norm_l242_2026`:23-25 |
+| Permanenza, IVA | 85.000 € | `norm_tuir2026_art232`:733 |
+| Uscita nell’anno, imposte | 115.000 € | `norm_l242_2026`:34 |
+| Uscita nell’anno, IVA | 100.000 € | `norm_l242_2026`:39 |
+| Lavoro dipendente, solo per il 2027 | 35.000 € | `norm_l242_2026`:40-43 |
+| Cause di esclusione | | `norm_tuir2026_art233`:733-744 |
+| Saldo e primo acconto, termine differito, secondo acconto | 30 giugno, 30 luglio con 0,40%, novembre | `norm_dpr435_2001_art17`:126, 133, 139 |
+
+- **Compensi del 2026**: si confrontano con le soglie nuove, perché decidono il regime del 2027. L’uscita immediata nel 2026 resta a 100.000 €. Chi era già uscito nel 2026 non rientra nei calcoli: il motore non gestisce il passaggio.
+- **Tra 85.000 e 100.000 €**: forfetario per le imposte, ma con l’IVA in fattura. Il motore avvisa e non calcola l’IVA.
+- **Valori del 2027 non verificati**: aliquote, massimale e minimale INPS, regole degli acconti, termine della dichiarazione. Citano fonti del 2026. Il massimale non cambia il risultato: 115.000 € per il coefficiente più alto (86%) fanno 98.900 €.
+- **Testo su Normattiva**: il 1° gennaio 2027 gli articoli 232 e 238 non mostravano ancora le modifiche della legge 242/2026.
+
 ## Parametri
 
 | Parametro | 2023 | 2024 | 2025 | 2026 |
@@ -57,7 +76,7 @@ Per il 2026 si citano le istruzioni 2026 (anno d’imposta 2025). Le definitive 
 | Aliquota ordinaria (bp) | 1500 `ade_pf3_istruzioni_2024`:2851 | 1500 `ade_pf3_istruzioni_2025`:2932 | 1500 `ade_pf3_istruzioni_2026`:2953 | 1500 `ade_pf3_istruzioni_2026`:2953 **non verificato** |
 | Aliquota ridotta (bp) | 500 `ade_pf3_istruzioni_2024`:2859 | 500 `ade_pf3_istruzioni_2025`:2940 | 500 `ade_pf3_istruzioni_2026`:2961 | 500 `ade_pf3_istruzioni_2026`:2961 **non verificato** |
 | Durata aliquota ridotta (anni) | 5 `ade_pf3_istruzioni_2024`:2858 | 5 `ade_pf3_istruzioni_2025`:2939 | 5 `ade_pf3_istruzioni_2026`:2960 | 5 `ade_pf3_istruzioni_2026`:2960 **non verificato** |
-| Soglia di permanenza | 85000 `ade_pf3_istruzioni_2024`:2743 | 85000 `ade_pf3_istruzioni_2025`:2830 | 85000 `ade_pf3_istruzioni_2026`:2851 | 85000 `ade_pf3_istruzioni_2026`:2851 **non verificato** |
+| Soglia di permanenza | 85000 `ade_pf3_istruzioni_2024`:2743 | 85000 `ade_pf3_istruzioni_2025`:2830 | 85000 `ade_pf3_istruzioni_2026`:2851 | 100000 `norm_l242_2026`:25 |
 | Soglia di uscita immediata | 100000 `ade_pf3_istruzioni_2024`:2765 | 100000 `ade_pf3_istruzioni_2025`:2846 | 100000 `ade_pf3_istruzioni_2026`:2867 | 100000 `ade_pf3_istruzioni_2026`:2867 **non verificato** |
 | Arrotondamento dei righi | unita_mezzo_per_eccesso `ade_pf1_istruzioni_2024`:978 | unita_mezzo_per_eccesso `ade_pf1_istruzioni_2025`:1011 | unita_mezzo_per_eccesso `ade_pf1_istruzioni_2026`:1041 | unita_mezzo_per_eccesso `ade_pf1_istruzioni_2026`:1041 **non verificato** |
 | Soglia minima acconto imposta | 52 `ade_pf1_istruzioni_2024`:8640 | 52 `ade_pf1_istruzioni_2024`:8640 | 52 `ade_pf1_istruzioni_2025`:8915 | 52 `ade_pf1_istruzioni_2026`:9399 |
@@ -83,7 +102,7 @@ Per il 2026 si citano le istruzioni 2026 (anno d’imposta 2025). Le definitive 
 - **Contributi restituiti**: `ade_pf3_istruzioni_2026`:3097. Si indicano in `decisioni.contributiRimborsati_cent`.
 - **Credito INPS**: non riduce il saldo in modo automatico; si usa solo in F24 (`inps_circ_105_2025`:777-789 e 973-1003).
 - **RX31 colonna 5**: al lordo degli usi già fatti (`ade_pf1_istruzioni_2026`:11354). Per questo LM43 riprende tutto il credito e LM44 ne sottrae l’uso.
-- **Ragguaglio ad anno**: vale per gli 85.000 €, non per i 100.000 €: `ade_circ_32E_2023`:1082-1146.
+- **Ragguaglio ad anno**: vale per la soglia di permanenza, non per quella di uscita immediata: `ade_circ_32E_2023`:1082-1146.
 - **Bollo**: 2 € per documento, elenchi A e B, scadenze: `ade_guida_bollo`:187, 234, 390-415. Le note di credito sono documenti con “accreditamenti”: `ade_consulenza_14_2020`:104-106.
 - **Giorni festivi**: `norm_l151_2025`:251-276; sabato e festivi `ade_pf1_istruzioni_2026`:597; agosto `ade_pf1_istruzioni_2026`:707.
 

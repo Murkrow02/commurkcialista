@@ -55,6 +55,10 @@ L'elenco si filtra per progetto con `ScegliProgetto`, un menu nostro con icone e
 
 `guida.tsx`, indirizzo `#dichiarazione/<anno>`: non sta nel menu (`DENTRO` in `main.tsx`), si apre da Scadenze. Mostra ogni rigo dei quadri LM, RR, RX e RS con il valore da scrivere e una frase semplice. Non compila e non invia: l'Agenzia accetta solo la precompilata online o un file tecnico. Per un anno già inviato mostra accanto il valore letto dal PDF. Quando esce il modello nuovo vanno riletti ordine dei righi, righi nuovi e `LETTERE` in `server/guida.ts`: finché i parametri non hanno `istruzioni_definitive`, la pagina dice di non copiare ancora.
 
+## Controllo di inizio anno
+
+`requisiti.tsx`, indirizzo `#requisiti`: si apre da "Da fare" in Home finché l'esito non è a posto, e sempre da Scadenze. Chiede i conteggi del portale, conferma le fatture non pagate e fa otto domande sull'anno prima. L'esito non si salva: si ricalcola da risposte, fatture e regole, quindi cambia se cambia una fattura. "Non lo so" è una risposta ammessa e lascia l'esito aperto. Manca nel primo anno di attività. Gli importi nelle domande arrivano dai parametri, mai dal testo.
+
 ## Claude (✨)
 
 `aiuto.tsx`. Pulsante "Chiedi" su ogni pagina, "Spiegami" sulle scadenze, "Chiedi a Claude" nei preventivi, "Controlla tutto" in Home. Compaiono solo se esiste `/segreti/agenti.json`. Claude propone e non modifica nulla. "Vedi cosa parte" mostra il testo esatto già ripulito; per un preventivo, che ha note libere, si apre da solo prima del primo invio. Lo stato di "Controlla tutto" arriva dal server (`aiuto.parti`): in Home si vede mentre gira, anche a finestra chiusa o pagina ricaricata, e alla fine compare un avviso. Riavviare il server interrompe un controllo in corso. Le conversazioni restano finché non si ricarica la pagina.

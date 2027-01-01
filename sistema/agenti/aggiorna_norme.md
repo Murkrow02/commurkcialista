@@ -24,6 +24,6 @@ Leggere prima `REGOLE.md`. Risultato: una proposta di modifica, non una modifica
 La pagina web legge `norme/registro.json` e propone l'aggiornamento quando si apre un periodo o quando l'ultimo controllo ha più di 90 giorni.
 
 ## Domande da chiudere per il 2027
-- `REGOLA DA VERIFICARE`: legge di bilancio 2027. Al 29/12/2026 la stampa riporta l'approvazione definitiva, con soglia a 100.000 euro per le imposte e 85.000 per l'IVA. Serve il testo in Gazzetta Ufficiale.
-- `REGOLA DA VERIFICARE`: limite di reddito da lavoro dipendente, 35.000 euro per il 2025 e il 2026.
+- Chiuse il 1° gennaio 2027, con il testo in Gazzetta Ufficiale: soglie (L. 242/2026, art. 1, c. 30) e lavoro dipendente (c. 31). Vedi `NOTE.md`.
+- Ogni gennaio: preparare anche il blocco `requisiti` dei parametri, che apre il controllo di inizio anno.
 - `MANCANTE`: circolare INPS 2027 e istruzioni definitive Redditi PF 2027. In `norme/` c'è solo la bozza del fascicolo 3.

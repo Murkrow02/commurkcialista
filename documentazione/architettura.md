@@ -37,6 +37,7 @@ Il punto di contatto è uno: `perMotore()` in `server/dati.ts` costruisce l'ingr
 | `calendario.ts` | Attività previste, collegamenti ai portali, file calendario |
 | `progetti.ts` | Progetti, preventivi, repository, quote delle fatture e tutti i conti derivati |
 | `guida.ts` | Cosa scrivere nella dichiarazione, rigo per rigo: ordine, nomi e parole semplici. I numeri arrivano dal motore. Condiviso con l'interfaccia |
+| `requisiti.ts` | Controllo di inizio anno: testi delle domande, conteggi e salvataggio. Chi è escluso lo decide `sistema/motore/requisiti.mjs` |
 | `issue.ts` | Regole sugli indirizzi dei repository, icone e colori ammessi. Senza dipendenze: lo importa anche l'interfaccia |
 | `esporta.ts` | Excel e ZIP |
 | `backup.ts` | Copia giornaliera del database |

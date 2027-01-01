@@ -309,6 +309,54 @@
       "uso": "Credito INPS già dedotto e poi compensato in F24: effetto su LM35",
       "file": "ade_interpello_400_2019.pdf",
       "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/2059938/Risposta+n.+400+del+2019.pdf/8b3e1b78-21e5-5f74-0037-c81896fa8f94"
+    },
+    {
+      "id": "norm_l242_2026",
+      "anno": 2027,
+      "uso": "Legge di bilancio 2027: soglie del forfetario (art. 1, commi 30 e 31)",
+      "file": "norm_l242_2026.pdf",
+      "url": "https://www.gazzettaufficiale.it/eli/gu/2026/12/30/302/so/48/sg/pdf",
+      "pagine": [16, 16]
+    },
+    {
+      "id": "norm_tuir2026_art232",
+      "anno": 2027,
+      "uso": "Forfetario dal 2027, D.Lgs. 117/2026: requisiti",
+      "file": "norm_tuir2026_art232.html",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art232",
+      "mobile": true
+    },
+    {
+      "id": "norm_tuir2026_art233",
+      "anno": 2027,
+      "uso": "Forfetario dal 2027, D.Lgs. 117/2026: cause di esclusione",
+      "file": "norm_tuir2026_art233.html",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art233",
+      "mobile": true
+    },
+    {
+      "id": "norm_tuir2026_art235",
+      "anno": 2027,
+      "uso": "Forfetario dal 2027, D.Lgs. 117/2026: aliquote e requisiti del 5%",
+      "file": "norm_tuir2026_art235.html",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art235",
+      "mobile": true
+    },
+    {
+      "id": "norm_tuir2026_art238",
+      "anno": 2027,
+      "uso": "Forfetario dal 2027, D.Lgs. 117/2026: uscita dal regime",
+      "file": "norm_tuir2026_art238.html",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art238",
+      "mobile": true
+    },
+    {
+      "id": "norm_dpr435_2001_art17",
+      "anno": null,
+      "uso": "Termini di saldo e acconti",
+      "file": "norm_dpr435_2001_art17.html",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-12-07;435~art17",
+      "mobile": true
     }
   ]
 }

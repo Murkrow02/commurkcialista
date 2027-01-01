@@ -244,5 +244,41 @@
   "scaricata": "2026-12-29",
   "controllata": "2026-12-29",
   "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/2059938/Risposta+n.+400+del+2019.pdf/8b3e1b78-21e5-5f74-0037-c81896fa8f94"
+ },
+ "norm_tuir2026_art232": {
+  "sha256_testo": "4283ccd3f08f2dd568dde3595ec314788034a7299b30b00896d793b8a6468de8",
+  "scaricata": "2027-01-01",
+  "controllata": "2027-01-01",
+  "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art232"
+ },
+ "norm_tuir2026_art233": {
+  "sha256_testo": "01fa2465b9936def381b8823217690014cda659d01ee9e51fd668285f4fb44c2",
+  "scaricata": "2027-01-01",
+  "controllata": "2027-01-01",
+  "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art233"
+ },
+ "norm_tuir2026_art235": {
+  "sha256_testo": "7906b0f1895ca67fa182062f09fe9c7d0448f9d915548c3bae17dff753860799",
+  "scaricata": "2027-01-01",
+  "controllata": "2027-01-01",
+  "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art235"
+ },
+ "norm_tuir2026_art238": {
+  "sha256_testo": "ee34fa92a332f5d827e4937e14a395cdff42ce92779b28827d36e1f0c7b3ad9e",
+  "scaricata": "2027-01-01",
+  "controllata": "2027-01-01",
+  "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art238"
+ },
+ "norm_dpr435_2001_art17": {
+  "sha256_testo": "423420c899442fdfb0768f50fc83c6b1b6a600ba81fcd092592f358e9417fb32",
+  "scaricata": "2027-01-01",
+  "controllata": "2027-01-01",
+  "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-12-07;435~art17"
+ },
+ "norm_l242_2026": {
+  "sha256_testo": "e09c7bc72b976106bf58ef69928b040ca1c56345397575bd09cf909455e8bff6",
+  "scaricata": "2027-01-01",
+  "controllata": "2027-01-01",
+  "url": "https://www.gazzettaufficiale.it/eli/gu/2026/12/30/302/so/48/sg/pdf"
  }
 }

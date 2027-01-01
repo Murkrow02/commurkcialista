@@ -35,7 +35,7 @@ Lo schema è l'elenco `SCHEMA` in `server/db.ts`. Ogni voce è una migrazione, a
 | `fattura_progetti` | Quota in centesimi di una fattura per progetto. Si cancella con la fattura o con il progetto |
 | `invii`, `pec_visti` | Spedizioni PEC e messaggi già letti. `tipo` è `prova`, `fattura` o `copia`: ogni domanda sullo stato di una fattura deve filtrare `tipo = 'fattura'` |
 | `promemoria` | Scadenze aggiunte a mano |
-| `impostazioni` | Coppie chiave e valore JSON: `anagrafica`, `profilo`, `conferme`, `decisioni`, `progressivo_invio`, `pec_sdi`, `copia_cliente`, `note_ai` (le note fisse per Claude) e altre. L'IBAN non sta più in `anagrafica` ma in `conti` |
+| `impostazioni` | Coppie chiave e valore JSON: `anagrafica`, `profilo`, `conferme`, `decisioni`, `progressivo_invio`, `pec_sdi`, `copia_cliente`, `note_ai` (le note fisse per Claude), `requisiti` (per anno: risposte del controllo di inizio anno, fatture confermate come non pagate, data) e altre. L'IBAN non sta più in `anagrafica` ma in `conti` |
 | `utente`, `sessioni`, `passkey` | Accesso |
 | `registro` | Chi ha fatto cosa: ogni modifica importante chiama `registra()` |
 
@@ -44,7 +44,7 @@ Lo schema è l'elenco `SCHEMA` in `server/db.ts`. Ogni voce è una migrazione, a
 - **Importi** in centesimi interi, **date** `AAAA-MM-GG`, calcolate a Roma e non in UTC.
 - **Cassa.** Conta la data di incasso. Una fattura emessa senza data è "in attesa" e resta fuori dagli incassi, salvo negli anni in cui il titolare ha confermato tutti gli incassi (`conferme[anno].incasso_entro_giorni`). La regola è in `perMotore()` e va tenuta uguale nell'interfaccia (`cassa()` in `web/src/comuni.tsx`).
 - **Bozze.** Le fatture `da_inviare` non arrivano mai al motore.
-- **Conteggi.** `conferme[anno]` contiene il numero di fatture e note di credito letto dal titolare sul portale. Se non coincide, il motore blocca l'anno: è voluto, ha già scoperto una nota di credito mancante. L'anno in corso si conferma a gennaio.
+- **Conteggi.** `conferme[anno]` contiene il numero di fatture e note di credito letto dal titolare sul portale. Se non coincide, il motore blocca l'anno: è voluto, ha già scoperto una nota di credito mancante. L'anno appena chiuso si conferma a gennaio, dal controllo di inizio anno o dalla Home.
 
 ## Conti dei progetti
 

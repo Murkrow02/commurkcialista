@@ -19,12 +19,12 @@ def v(valore, f=None, pat=None, dopo=0, nota=None):
     if nota: o['nota'] = nota
     return o
 
-# anno d'imposta -> istruzioni del modello presentato l'anno dopo (per il 2026 si usano quelle del 2026, non definitive)
-MOD = {2023: 2024, 2024: 2025, 2025: 2026, 2026: 2026}
-INPS = {2023: 'inps_circ_12_2023', 2024: 'inps_circ_24_2024', 2025: 'inps_circ_27_2025', 2026: 'inps_circ_8_2026'}
-ALIQ = {2023: (2623, '26,23%'), 2024: (2607, '26,07%'), 2025: (2607, '26,07%'), 2026: (2607, '26,07%')}
-MASS = {2023: (113520, '113.520,00'), 2024: (119650, '119.650,00'), 2025: (120607, '120.607,00'), 2026: (122295, '122.295,00')}
-MINI = {2023: (17504, '17.504,00'), 2024: (18415, '18.415,00'), 2025: (18555, '18.555,00'), 2026: (18808, '18.808,00')}
+# anno d'imposta -> istruzioni del modello presentato l'anno dopo (per 2026 e 2027 si usano quelle del 2026, non definitive)
+MOD = {2023: 2024, 2024: 2025, 2025: 2026, 2026: 2026, 2027: 2026}
+INPS = {2023: 'inps_circ_12_2023', 2024: 'inps_circ_24_2024', 2025: 'inps_circ_27_2025', 2026: 'inps_circ_8_2026', 2027: 'inps_circ_8_2026'}
+ALIQ = {2023: (2623, '26,23%'), 2024: (2607, '26,07%'), 2025: (2607, '26,07%'), 2026: (2607, '26,07%'), 2027: (2607, '26,07%')}
+MASS = {2023: (113520, '113.520,00'), 2024: (119650, '119.650,00'), 2025: (120607, '120.607,00'), 2026: (122295, '122.295,00'), 2027: (122295, '122.295,00')}
+MINI = {2023: (17504, '17.504,00'), 2024: (18415, '18.415,00'), 2025: (18555, '18.555,00'), 2026: (18808, '18.808,00'), 2027: (18808, '18.808,00')}
 GRUPPI = [
  ('Industrie alimentari e delle bevande', ['10','11'], 4000), ('Commercio all’ingrosso e al dettaglio', ['45']+['46'+str(i) for i in range(2,10)]+['47'+str(i) for i in range(1,8)]+['479'], 4000),
  ('Commercio ambulante di prodotti alimentari e bevande', ['4781'], 4000), ('Commercio ambulante di altri prodotti', ['4782','4789'], 5400),
@@ -36,13 +36,14 @@ SCAD = {
  2023: dict(ord='2023-06-30', forf='2023-07-20', dif='2023-07-31', bp=40, f=('ade_pagamenti_imposte', '20 luglio 2023, senza alcuna'), rinvio=('2024-01-16', 'ade_com_2023-11-09', '30 novembre 2023 al 16 gennaio 2024')),
  2024: dict(ord='2024-06-30', forf='2024-07-31', dif='2024-08-30', bp=40, f=('norm_dlgs13_2024_art37', '31 luglio 2024 senza'), rinvio=('2025-01-16', 'ade_scad_forf_2025-01-16', 'a decorrere dal mese di gennaio')),
  2025: dict(ord='2025-06-30', forf='2025-07-21', dif='2025-08-20', bp=40, f=('ade_scad_forf_2025-09-16', '21 luglio 2025 senza alcuna'), rinvio=None),
- 2026: dict(ord='2026-06-30', forf='2026-07-20', dif='2026-08-20', bp=80, f=('ade_calendario', '20 luglio .articolo 6'), rinvio=None)}
+ 2026: dict(ord='2026-06-30', forf='2026-07-20', dif='2026-08-20', bp=80, f=('ade_calendario', '20 luglio .articolo 6'), rinvio=None),
+ 2027: dict(ord='2027-06-30', forf='2027-06-30', dif='2027-07-30', bp=40, f=('norm_dpr435_2001_art17', 'entro il 30 giugno'), rinvio=None)}
 
-for a in (2023, 2024, 2025, 2026):
+for a in (2023, 2024, 2025, 2026, 2027):
     m = MOD[a]; p1, p2, p3 = (f'ade_pf{i}_istruzioni_{m}' for i in (1, 2, 3)); s = SCAD[a]
     q = p3; inizio = {2024: 2700, 2025: 2800, 2026: 2800}[m]
     ap = f'ade_pf1_istruzioni_{min(max(a, 2025), 2026) if a > 2024 else 2024}'   # istruzioni che fissano gli acconti dell'anno a
-    ap2 = f'ade_pf2_istruzioni_{a}' if a >= 2024 else None                        # idem per gli acconti INPS
+    ap2 = f'ade_pf2_istruzioni_{min(a, 2026)}' if a >= 2024 else None                        # idem per gli acconti INPS
     def rg(f, pat, dopo=0): return cita(f, pat, dopo)
     fonti_righi = {
      'LM22_3': rg(q, r'Nella colonna 3 del rigo LM22', inizio), 'LM22_5': rg(q, r'Nel rigo LM22, colonna 5', inizio),
@@ -89,16 +90,16 @@ for a in (2023, 2024, 2025, 2026):
       'minimale_accredito_euro': v(MINI[a][0], circ, re.escape(MINI[a][1])),
       'acconto_percentuale_bp': v(8000, ap2, r'sull’80% del reddito') if ap2 else v(8000, nota='Mai usato: serve solo per acconti 2023, che un’attività iniziata nel 2023 non deve.'),
       'acconto_rate': v(2, ap2, r'versamento di due acconti di') if ap2 else v(2),
-      'acconto_aliquote_anno_corrente': v(True, circ, {2023:'2023 deve essere calcolato applicando le aliquote',2024:'2024 deve essere calcolato applicando le aliquote',2025:'deve essere calcolato applicando le aliquote in vigore per l’anno 2025',2026:'deve essere calcolato applicando le aliquote in vigore per l’anno 2026'}[a]),
+      'acconto_aliquote_anno_corrente': v(True, circ, {2023:'2023 deve essere calcolato applicando le aliquote',2024:'2024 deve essere calcolato applicando le aliquote',2025:'deve essere calcolato applicando le aliquote in vigore per l’anno 2025',2026:'deve essere calcolato applicando le aliquote in vigore per l’anno 2026'}[min(a, 2026)]),
      },
      'scadenze': {
       'saldo_e_primo_acconto': {
-        'ordinaria': v(s['ord'], *{2023: ('inps_circ_52_2023', r'entro il 30 giugno 2023'), 2024: ('norm_dlgs13_2024_art37', r'entro il 30 giugno 2024'), 2025: ('inps_circ_105_2025', r'entro il 30 giugno 2025'), 2026: (p1, r'giugno 2026 ovvero entro il 30 luglio 2026')}[a]),
-        'forfetari': v(s['forf'], *s['f'], nota='Proroga senza maggiorazione per ISA e forfetari.' + (' La fonte 2023 cita solo i soggetti ISA; l’estensione ai forfetari non è stata verificata, ma non è usata.' if a == 2023 else '')),
-        'differita': {**v(s['dif'], *{2023: ('ade_pagamenti_imposte', r'0,40% / 11'), 2024: ('norm_dlgs13_2024_art37', r'trentesimo giorno successivo al 31 luglio 2024'), 2025: ('ade_scad_forf_2025-09-16', r'20 agosto 2025'), 2026: ('ade_calendario', r'20 agosto, maggiorando')}[a]), 'maggiorazione_bp': s['bp']}},
-      'secondo_acconto': v(f'{a}-11-30', *{2023: ('inps_circ_52_2023', r'30 novembre 2023'), 2024: ('ade_pf1_istruzioni_2024', r'2 dicembre 2024 .dal momento che il 30 novembre'), 2025: ('inps_circ_105_2025', r'1° dicembre 2025'), 2026: (p1, r'30 novembre 2026')}[a]),
+        'ordinaria': v(s['ord'], *{2023: ('inps_circ_52_2023', r'entro il 30 giugno 2023'), 2024: ('norm_dlgs13_2024_art37', r'entro il 30 giugno 2024'), 2025: ('inps_circ_105_2025', r'entro il 30 giugno 2025'), 2026: (p1, r'giugno 2026 ovvero entro il 30 luglio 2026'), 2027: ('norm_dpr435_2001_art17', r'entro il 30 giugno')}[a]),
+        'forfetari': v(s['forf'], *s['f'], nota='Nessuna proroga pubblicata al 1° gennaio 2027: vale il termine ordinario. Negli anni scorsi è arrivata tra maggio e giugno.' if a == 2027 else 'Proroga senza maggiorazione per ISA e forfetari.' + (' La fonte 2023 cita solo i soggetti ISA; l’estensione ai forfetari non è stata verificata, ma non è usata.' if a == 2023 else '')),
+        'differita': {**v(s['dif'], *{2023: ('ade_pagamenti_imposte', r'0,40% / 11'), 2024: ('norm_dlgs13_2024_art37', r'trentesimo giorno successivo al 31 luglio 2024'), 2025: ('ade_scad_forf_2025-09-16', r'20 agosto 2025'), 2026: ('ade_calendario', r'20 agosto, maggiorando'), 2027: ('norm_dpr435_2001_art17', r'trentesimo giorno successivo ai termini')}[a]), 'maggiorazione_bp': s['bp']}},
+      'secondo_acconto': v(f'{a}-11-30', *{2023: ('inps_circ_52_2023', r'30 novembre 2023'), 2024: ('ade_pf1_istruzioni_2024', r'2 dicembre 2024 .dal momento che il 30 novembre'), 2025: ('inps_circ_105_2025', r'1° dicembre 2025'), 2026: (p1, r'30 novembre 2026'), 2027: ('norm_dpr435_2001_art17', r'per la seconda rata, nel mese di novembre')}[a]),
       'secondo_acconto_imposta_rinviabile': v(s['rinvio'][0], *s['rinvio'][1:], nota='Solo imposta, non INPS; ricavi dell’anno prima fino a 170.000 euro.') if s['rinvio'] else None,
-      'dichiarazione': v(f'{a}-10-31', f'ade_pf1_istruzioni_{a}', r'31 ottobre ') if a >= 2025 else v(f'{a}-10-31', nota='Le istruzioni 2024 (ade_pf1_istruzioni_2024 riga 409) indicano il 15 ottobre; il 31 ottobre viene da modifiche successive (d.lgs. 108/2024) non scaricate.' if a == 2024 else 'Non serve: nessuna dichiarazione da presentare nel 2023.'),
+      'dichiarazione': v(f'{a}-10-31', f'ade_pf1_istruzioni_{min(a, 2026)}', r'31 ottobre ') if a >= 2025 else v(f'{a}-10-31', nota='Le istruzioni 2024 (ade_pf1_istruzioni_2024 riga 409) indicano il 15 ottobre; il 31 ottobre viene da modifiche successive (d.lgs. 108/2024) non scaricate.' if a == 2024 else 'Non serve: nessuna dichiarazione da presentare nel 2023.'),
      },
      'calendario': {
       'feste_fisse': v(feste, 'norm_l151_2025', r'tutte le domeniche', nota='L. 260/1949 art. 2' + (' con il 4 ottobre, in vigore dal 1° gennaio 2026' if a >= 2026 else '') + '. Escluse le feste soppresse o spostate (19/3, Ascensione, Corpus Domini, 29/6, 4/11): esclusione non verificata in fonte scaricata.'),
@@ -133,8 +134,31 @@ for a in (2023, 2024, 2025, 2026):
       'f24_importi_interi': rg(p1, r'devono essere versati arrotondati'), 'ragguaglio': cita('ade_circ_32E_2023', r'ricavi o percepiscono compensi per un ammontare, ragguagliato'),
      }}
     if a == 2026:   # regole dei righi citate da istruzioni dell'anno prima: non verificate per il 2026
-        for k in ('coefficienti', 'aliquota_ordinaria_bp', 'aliquota_ridotta_bp', 'anni_aliquota_ridotta', 'soglia_anno_successivo_euro', 'soglia_uscita_immediata_euro'):
+        for k in ('coefficienti', 'aliquota_ordinaria_bp', 'aliquota_ridotta_bp', 'anni_aliquota_ridotta', 'soglia_uscita_immediata_euro'):
             P['forfetario'][k]['verificato'] = False; P['forfetario'][k]['nota'] = (P['forfetario'][k].get('nota') or '') + ' Fonte dell’anno d’imposta 2025: da confermare con le istruzioni 2027.'
         P['arrotondamento_dichiarazione']['verificato'] = False
+    L, T32, T35 = 'norm_l242_2026', 'norm_tuir2026_art232', 'norm_tuir2026_art235'
+    if a >= 2026:   # i compensi del 2026 decidono il regime del 2027, che segue già le regole nuove
+        F = P['forfetario']
+        F['soglia_anno_successivo_euro'] = v(100000, L, r'^elevato a euro 100\.000', nota='L. 242/2026 art. 1 c. 30 lett. a: solo imposte sui redditi e addizionali. Vale per chi applica il regime dal 2027, guardando l’anno prima.')
+        F['soglia_iva_anno_successivo_euro'] = v(85000, T32, r'non superiori a euro 85\.000', nota='Limite rimasto per l’IVA: gli esoneri dell’art. 234 valgono per i contribuenti dell’art. 232, comma 1.')
+    if a == 2027:
+        F['soglia_uscita_immediata_euro'] = v(115000, L, r'superiori a euro 115\.000', nota='L. 242/2026 art. 1 c. 30 lett. c: imposte sui redditi e addizionali.')
+        F['soglia_iva_uscita_immediata_euro'] = v(100000, L, r'e a euro 100\.000, ai fini', nota='L. 242/2026 art. 1 c. 30 lett. c: IVA dalle operazioni che superano il limite.')
+        F['aliquota_ordinaria_bp'] = v(1500, T35, r'pari al 15 per cento'); F['aliquota_ridotta_bp'] = v(500, T35, r'nella misura del 5 per cento'); F['anni_aliquota_ridotta'] = v(5, T35, r'per i quattro successivi', nota='anno di inizio più quattro')
+        T33 = 'norm_tuir2026_art233'
+        P['requisiti'] = {   # controllo di inizio anno: si guarda l'anno prima
+         'personale_euro': v(20000, T32, r'non superiore a euro 20\.000'),
+         'lavoro_dipendente_euro': v(35000, L, r'^a euro 35\.000', nota='L. 242/2026 art. 1 c. 31: solo per il 2027. Il limite dell’art. 233, comma 1, lettera f) è 30.000 euro.'),
+         'fonti': {'regimi_speciali': cita(T33, r'^ ?a\) le persone fisiche'), 'residenza': cita(T33, r'^ ?b\) i soggetti non residenti'), 'immobili_e_mezzi': cita(T33, r'^ ?c\) i soggetti che in via'),
+                   'partecipazioni': cita(T33, r'^ ?d\) gli esercenti'), 'datore_di_lavoro': cita(T33, r'^ ?e\) le persone fisiche'), 'lavoro_dipendente': cita(T33, r'^ ?f\) i soggetti'),
+                   'personale': cita(T32, r'^ ?b\) hanno sostenuto spese'), 'compensi': cita(T32, r'^ ?a\) hanno conseguito'), 'uscita': cita('norm_tuir2026_art238', r'^ ?1\. Il regime forfetario cessa')}}
+        P['provvisori'] = 'Aliquote e massimale INPS sono quelli del 2026 fino alla circolare 2027, attesa a febbraio. Le scadenze non contano eventuali proroghe.'
+        P['nota'] = 'Soglie, aliquote e termini di versamento 2027 dalle norme in vigore al 1° gennaio 2027. Gli altri valori citano fonti del 2026 e sono segnati non verificati finché non escono quelle del 2027.'
+        def vecchie(o):   # una fonte del 2026 non prova un valore del 2027
+            if isinstance(o, dict):
+                if 'valore' in o and re.search(r'_2026$', o.get('fonte') or '') and not o['fonte'].startswith('norm_'): o['verificato'] = False; o['nota'] = ((o.get('nota') or '') + ' Fonte del 2026: da confermare per il 2027.').strip()
+                for x in o.values(): vecchie(x)
+        vecchie({k: x for k, x in P.items() if k not in ('fonti_righi', 'fonti_regole')})
     (R/'parametri'/f'{a}.json').write_text(json.dumps(P, indent=1, ensure_ascii=False) + '\n')
     print('scritto', a)

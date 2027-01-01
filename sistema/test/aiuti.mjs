@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 export const radice = new URL('..', import.meta.url);
-export const P = Object.fromEntries([2023, 2024, 2025, 2026].map(a => [a, JSON.parse(readFileSync(new URL(`parametri/${a}.json`, radice), 'utf8'))]));
+export const P = Object.fromEntries([2023, 2024, 2025, 2026, 2027].map(a => [a, JSON.parse(readFileSync(new URL(`parametri/${a}.json`, radice), 'utf8'))]));
 export const profilo = { inizio_attivita: '2023-01-01', ateco_2007: '631100', regime: 'RF19', cassa: 'gestione_separata', altra_previdenza: false, nuova_attivita: true };
 export const fatt = (id, data, euro, data_incasso = data, x = {}) => ({ id, tipo: 'fattura', data, cliente_piva: '00000000000', importo_cent: Math.round(euro * 100), data_incasso, elettronica: true, bollo_virtuale: true, storna: null, ...x });
 export const nc = (id, data, euro, storna, data_incasso = null) => ({ ...fatt(id, data, euro, data_incasso), tipo: 'nota_credito', storna });

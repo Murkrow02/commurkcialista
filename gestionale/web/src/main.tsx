@@ -13,6 +13,7 @@ import { Accesso, Documenti } from './documenti.tsx';
 import { Cerca, Progetti } from './progetti.tsx';
 import { Andamento } from './andamento.tsx';
 import { Guida } from './guida.tsx';
+import { Requisiti } from './requisiti.tsx';
 import { Importa } from './importa.tsx';
 import { Aiuto, useControllo, type Avvio } from './aiuto.tsx';
 import { registraServiceWorker } from './installa.tsx';
@@ -25,7 +26,7 @@ function Entra({ ok }: { ok: () => void }) {
 }
 const VISTE: Record<string, [string, (p: P) => ReactNode, LucideIcon]> = { home: ['Home', Home, House], progetti: ['Progetti', Progetti, BriefcaseBusiness], fatture: ['Fatture', Fatture, FileText], pagamenti: ['Pagamenti', Pagamenti, CreditCard], scadenze: ['Scadenze', Scadenze, CalendarDays], andamento: ['Andamento', Andamento, ChartColumn], documenti: ['Documenti', Documenti, FolderOpen], accesso: ['Impostazioni', Accesso, Settings] };
 /** Pagine che si aprono da un pulsante e non stanno nel menu: nel menu resta accesa quella da cui dipendono. */
-const DENTRO: Record<string, [string, (p: P) => ReactNode]> = { dichiarazione: ['scadenze', Guida] };
+const DENTRO: Record<string, [string, (p: P) => ReactNode]> = { dichiarazione: ['scadenze', Guida], requisiti: ['home', Requisiti] };
 /** Su telefono la barra tiene quattro pagine grandi: queste stanno dietro ai tre puntini. */
 const ALTRE = ['pagamenti', 'andamento', 'documenti', 'accesso'];
 const dalLink = () => { const n = location.hash.slice(1); const v = n.split('/')[0]!; return Object.hasOwn(VISTE, v) || Object.hasOwn(DENTRO, v) ? n : 'home'; };

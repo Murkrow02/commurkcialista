@@ -107,7 +107,7 @@ Sì, se **tutte** queste cose sono vere:
 
 Altri limiti di oggi:
 
-- Le regole coprono gli anni **dal 2023 al 2026**. Il 2026 è provvisorio finché non escono le istruzioni definitive; il 2027 va aggiunto quando ci saranno quelle ufficiali.
+- Le regole coprono gli anni **dal 2023 al 2027**. Il 2026 è provvisorio finché non escono le istruzioni definitive. Il 2027 ha già le soglie della legge di bilancio, ma usa le aliquote INPS del 2026 fino alla circolare nuova.
 - L'invio delle fatture funziona solo con **PEC Aruba** e non è ancora stato provato con una fattura vera. In alternativa scarichi il file XML e lo carichi sul portale dell'Agenzia.
 - Un solo utente per installazione.
 
