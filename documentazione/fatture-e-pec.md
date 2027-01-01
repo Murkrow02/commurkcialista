@@ -53,7 +53,8 @@ Regole da non rompere:
 Un PDF per il cliente, con gli estremi di pagamento. Non ha valore fiscale e lo dice in evidenza. Si scarica dalla bozza e da ogni fattura, oppure si manda dalla stessa casella PEC.
 
 - **Contenuto**: scadenza, IBAN e diciture vengono dall'XML o da `fatture.pagamento`, non dai conti attuali. PayPal e gli altri modi compaiono solo qui, mai nell'XML. Una fattura già incassata non riporta gli estremi.
-- **Caratteri**: il PDF usa i caratteri di serie, che coprono l'alfabeto latino occidentale. `perPdf()` toglie l'accento agli altri o li sostituisce con "?".
+- **Aspetto**: foglio bianco, pagamento e note in fondo. Con tante righe continua su altre pagine e il blocco finale non si spezza.
+- **Caratteri**: Onest, in `server/caratteri/`, licenza OFL. I due file fissi vengono da `@fontsource-variable/onest` (pesi 400 e 620, latino e latino esteso uniti), perché pdfkit non sa incorporare i pesi di un carattere variabile. `perPdf()` toglie l'accento alle altre lettere o le sostituisce con "?".
 - **Con l'invio a SdI**: la richiesta si salva insieme all'invio (`in_attesa`) e parte solo dopo RC o MC. Con NS o un errore certo diventa `annullata`. Dopo MC il testo aggiunge dove trovare l'originale.
 - **Una volta sola**: il passaggio da `in_attesa` a `in_corso` avviene prima di spedire. Rileggere la posta o riavviare non ne manda un'altra; un invio incerto non si ripete da solo.
 - **A mano**: per una fattura emessa, subito dopo la conferma. Per rimandarla serve una seconda conferma esplicita.
