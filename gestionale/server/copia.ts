@@ -33,7 +33,7 @@ export const oggettoCopia = (d: Copia) => `Copia di cortesia ${d.nome}`;
 export const FRASE_MC = 'Il Sistema di Interscambio non è riuscito a recapitare l’originale: è disponibile nell’area riservata del sito dell’Agenzia delle Entrate, sezione Fatture e Corrispettivi.';
 export const conFraseMc = (t: string) => t.includes(FRASE_MC) ? t : `${t}\n\n${FRASE_MC}`;
 export function testoCopia(d: Copia): string {
-  const t = [`Buongiorno,`, '', `in allegato la copia di cortesia della ${d.nome} del ${giorno(d.data)}.`, '', `Importo${d.nota ? ' stornato' : ''}: ${euro(d.totale)}`, ...(d.pagata ? ['Già pagata, grazie.'] : d.scadenza && !d.nota ? [`Da pagare entro il ${giorno(d.scadenza)}`] : [])], e = estremi(d);
+  const t = [`Salve,`, '', `in allegato la copia di cortesia della ${d.nome} del ${giorno(d.data)}.`, '', `Importo${d.nota ? ' stornato' : ''}: ${euro(d.totale)}`, ...(d.pagata ? ['Già pagata, grazie.'] : d.scadenza && !d.nota ? [`Da pagare entro il ${giorno(d.scadenza)}`] : [])], e = estremi(d);
   if (e.length) t.push('', ...e.map(([k, v]) => `${k}: ${v}`)); t.push('', d.elettronica ? 'La copia non ha valore fiscale: vale l’originale trasmesso al Sistema di Interscambio.' : 'La copia non ha valore fiscale: vale l’originale già emesso.', '', d.io.nome); return d.mc ? conFraseMc(t.join('\n')) : t.join('\n');
 }
 

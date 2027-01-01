@@ -7,6 +7,7 @@ import { cfValido, clienti, disattivaCliente, eliminaCliente, pivaValida, salvaC
 import { apri, imposta } from '../server/db.ts';
 import { Documenti } from '../server/documenti.ts';
 import { creaFattura } from '../server/fattura.ts';
+import { datiCopia, testoCopia } from '../server/copia.ts';
 
 const nuovo = () => { const a = join(mkdtempSync(join(tmpdir(), 'cli-')), 'archivio'), db = apri(a); return { db, doc: new Documenti(a, db) }; }, base = { nome: 'Alfa S.r.l.', piva: 'IT 12345678903', via: 'Via Roma 1', cap: '00100', comune: 'Roma', provincia: 'rm', sdi: 'abc1234', pec: 'Alfa@PEC.example.it' };
 test('clienti: partita IVA e codice fiscale con carattere di controllo', () => {
@@ -23,4 +24,9 @@ test('clienti: uno aggiunto a mano basta per creare la fattura', () => {
   const { db, doc } = nuovo(); imposta(db, 'anagrafica', { piva: '12345678903', cf: 'RSSMRA80A01H501U', nome: 'Mario', cognome: 'Rossi', sede: { via: 'Via A 1', cap: '00100', comune: 'Roma', provincia: 'RM' } }); const id = salvaCliente(db, base);
   const f = creaFattura(db, doc, { cliente_id: id, nome: 'x', data: '2026-02-01', righe: [{ descrizione: 'y', importo_cent: 100 }], giorni_pagamento: 30 }, '2026-02-01', true) as any, xml = doc.leggi(f.documento)!.dati.toString(); assert.match(xml, /<CodiceDestinatario>ABC1234</); assert.match(xml, /<IdCodice>12345678903<\/IdCodice><\/IdFiscaleIVA><Anagrafica><Denominazione>Alfa S.r.l.<.*<Indirizzo>Via Roma 1<.*<CAP>00100<.*<Comune>Roma<.*<Provincia>RM</); assert.equal(f.cliente, 'Alfa S.r.l.');
   const altra = () => creaFattura(db, doc, { cliente_id: id, nome: 'x', data: '2026-02-02', righe: [{ descrizione: 'y', importo_cent: 100 }], giorni_pagamento: 30 }, '2026-02-02', false); disattivaCliente(db, id, true); assert.throws(altra, /disattivato/); assert.equal(clienti(db)[0].fatture, 1, 'lo storico resta'); salvaCliente(db, { ...base, id }); assert.equal(clienti(db)[0].disattivato, 1, 'modificarlo non lo riattiva'); disattivaCliente(db, id, false); altra(); assert.throws(() => disattivaCliente(db, 99, true), /non trovato/);
+});
+test('copia: l’email arriva dalla scheda del cliente e il testo inizia con Salve', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'cli-')), db = apri(dir), doc = new Documenti(dir, db); imposta(db, 'anagrafica', { piva: '12345678903', cf: 'RSSMRA80A01H501U', nome: 'Mario', cognome: 'Rossi', sede: { via: 'Via Inventata 1', cap: '00100', comune: 'Roma', provincia: 'RM' } });
+  const id = salvaCliente(db, { nome: 'Studio Fittizio', piva: '00000000026', via: 'Via di Prova 2', cap: '00100', comune: 'Roma', provincia: 'RM', email: 'Studio@example.org' }), f = creaFattura(db, doc, { cliente_id: id, nome: 'x', data: '2027-02-01', righe: [{ descrizione: 'y', importo_cent: 100 }], giorni_pagamento: 30 }, '2027-02-01', true), d = datiCopia(db, doc, f.id);
+  assert.equal(d.cliente.email, 'studio@example.org'); assert.match(testoCopia(d), /^Salve,\n/);
 });
