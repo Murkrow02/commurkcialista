@@ -22,6 +22,8 @@ export type P = { s: any; fai: Fai; vai: (v: string) => void; importa: (nota?: s
 /** Una fattura è incassata se ha la data, oppure se il titolare ha confermato gli incassi di tutto l'anno. */
 export const incassoAnno = (s: any, anno: string) => s.conferme[anno]?.incasso_entro_giorni != null;
 export const incassataIl = (s: any, f: any): string | null => f.data_incasso ?? (incassoAnno(s, f.data.slice(0, 4)) ? f.data : null);
+/** Quanto resta di una fattura dopo le note di credito emesse. Con `bozze` toglie anche quelle non ancora inviate. */
+export const resta = (s: any, f: any, bozze = false): number => s.fatture.filter((x: any) => x.storna === f.id && (bozze || x.stato === 'emessa')).reduce((t: number, x: any) => t - x.importo_cent, f.importo_cent);
 /** Movimenti di cassa con le stesse regole del motore: la nota di credito vale dalla più tarda tra la sua data e l'incasso della fattura stornata. */
 export const cassa = (s: any): { f: any; data: string; cent: number }[] => s.fatture.filter((f: any) => f.stato === 'emessa').flatMap((f: any) => {
   const o = f.tipo === 'nota_credito' ? s.fatture.find((x: any) => x.id === f.storna) : f, d = o && incassataIl(s, o); if (!d) return [];

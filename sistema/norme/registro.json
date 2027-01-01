@@ -280,5 +280,23 @@
   "scaricata": "2027-01-01",
   "controllata": "2027-01-01",
   "url": "https://www.gazzettaufficiale.it/eli/gu/2026/12/30/302/so/48/sg/pdf"
+ },
+ "ade_interpello_227_2019": {
+  "sha256_testo": "b3a1750ef552983bce40b763ab8d77b59d51bbc7af42bdd82c3fea6de2a653f0",
+  "scaricata": "2027-01-01",
+  "controllata": "2027-01-01",
+  "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/1654699/Risp.%2B227%2Bdell%2711072019.pdf/8bc55eb3-49c9-0847-df89-31a89cfb8a66"
+ },
+ "norm_iva2026_art92": {
+  "sha256_testo": "be6a26f0e8f6d3bccc5e1a704fde769b15b90e259aa7c64f231734995b66e388",
+  "scaricata": "2027-01-01",
+  "controllata": "2027-01-01",
+  "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-01-19;10:1~art92"
+ },
+ "norm_tuir2026_art234": {
+  "sha256_testo": "1db91ad201352485f835601a72541a82f6d47073a88f07d4aee7cb52199f8720",
+  "scaricata": "2027-01-01",
+  "controllata": "2027-01-01",
+  "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art234"
  }
 }

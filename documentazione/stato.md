@@ -4,13 +4,13 @@ Aggiornato il 1° gennaio 2027. Chi chiude un punto lo toglie da qui.
 
 ## Funziona
 
-Calcoli 2023-2027, controllo di inizio anno, archivio, importazioni, dichiarazione letta dal PDF, fatture con più righe, invio PEC, copia di cortesia, scadenze, guida alla dichiarazione rigo per rigo, progetti con preventivi, allegati e issue, assistente ✨ con dati ripuliti, app installabile sul telefono, confronto tra anni, esportazioni.
+Calcoli 2023-2027, controllo di inizio anno, archivio, importazioni, dichiarazione letta dal PDF, fatture con più righe, storno con nota di credito, invio PEC, copia di cortesia, scadenze, guida alla dichiarazione rigo per rigo, progetti con preventivi, allegati e issue, assistente ✨ con dati ripuliti, app installabile sul telefono, confronto tra anni, esportazioni.
 
-**Non ancora provato con dati reali**: l'invio di una fattura vera al Sistema di Interscambio e di una copia di cortesia vera a un cliente. I test usano una rete finta.
+**Non ancora provato con dati reali**: l'invio di una fattura o nota di credito vera al Sistema di Interscambio e di una copia di cortesia vera a un cliente. I test usano una rete finta.
 
 ## Da fare, con una data
 
-- **Dall'11 gennaio 2027**: confrontare l'XML con le specifiche SdI 1.8.5 prima di inviare fatture.
+- **Dall'11 gennaio 2027**: leggere le specifiche SdI 1.8.5 per il canale PEC. Il file è già a posto: passa lo schema 1.2.4 in vigore da quel giorno.
 - **Febbraio 2027**: circolare INPS sulla gestione separata. Aggiornare aliquote, massimale e minimale 2027 in `sistema/parametri/genera.py`, oggi quelli del 2026.
 - **Maggio e giugno 2027**: eventuale proroga del 30 giugno per i forfetari, da scrivere in `SCAD`. Poi togliere `provvisori`.
 - **Gennaio 2028**: parametri 2028 con il blocco `requisiti`. Senza, il motore blocca l'anno e il controllo di inizio anno resta chiuso.

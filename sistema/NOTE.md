@@ -103,7 +103,8 @@ Dal 2027 il forfetario sta negli articoli 232-243 del testo unico delle imposte 
 - **Credito INPS**: non riduce il saldo in modo automatico; si usa solo in F24 (`inps_circ_105_2025`:777-789 e 973-1003).
 - **RX31 colonna 5**: al lordo degli usi già fatti (`ade_pf1_istruzioni_2026`:11354). Per questo LM43 riprende tutto il credito e LM44 ne sottrae l’uso.
 - **Ragguaglio ad anno**: vale per la soglia di permanenza, non per quella di uscita immediata: `ade_circ_32E_2023`:1082-1146.
-- **Bollo**: 2 € per documento, elenchi A e B, scadenze: `ade_guida_bollo`:187, 234, 390-415. Le note di credito sono documenti con “accreditamenti”: `ade_consulenza_14_2020`:104-106.
+- **Bollo**: 2 € per documento, elenchi A e B, scadenze: `ade_guida_bollo`:187, 234, 390-415. Le note di credito sono documenti con “accreditamenti”: `ade_consulenza_14_2020`:104-106. Dal 2027 la stessa formula sta nel D.Lgs. 123/2025, allegato 3, tariffa, articolo 9 (Gazzetta Ufficiale 186/2025, supplemento 29).
+- **Nota di credito di un forfetario**: segue il regime della fattura, senza IVA: `ade_interpello_227_2019`:147-149. Un anno dall’operazione per errori e accordi, nessun termine per le altre cause: `norm_iva2026_art92`:461-462. L’operazione si considera fatta alla data della fattura, o del pagamento se viene prima.
 - **Giorni festivi**: `norm_l151_2025`:251-276; sabato e festivi `ade_pf1_istruzioni_2026`:597; agosto `ade_pf1_istruzioni_2026`:707.
 
 ## Scelte interpretative

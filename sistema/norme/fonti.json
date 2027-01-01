@@ -316,7 +316,10 @@
       "uso": "Legge di bilancio 2027: soglie del forfetario (art. 1, commi 30 e 31)",
       "file": "norm_l242_2026.pdf",
       "url": "https://www.gazzettaufficiale.it/eli/gu/2026/12/30/302/so/48/sg/pdf",
-      "pagine": [16, 16]
+      "pagine": [
+        16,
+        16
+      ]
     },
     {
       "id": "norm_tuir2026_art232",
@@ -356,6 +359,29 @@
       "uso": "Termini di saldo e acconti",
       "file": "norm_dpr435_2001_art17.html",
       "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-12-07;435~art17",
+      "mobile": true
+    },
+    {
+      "id": "ade_interpello_227_2019",
+      "anno": null,
+      "uso": "Nota di credito di un forfetario: regime della fattura, termine di un anno",
+      "file": "ade_interpello_227_2019.pdf",
+      "url": "https://www.agenziaentrate.gov.it/portale/documents/20143/1654699/Risp.%2B227%2Bdell%2711072019.pdf/8bc55eb3-49c9-0847-df89-31a89cfb8a66"
+    },
+    {
+      "id": "norm_iva2026_art92",
+      "anno": 2027,
+      "uso": "Note di variazione dal 2027, D.Lgs. 10/2026 (ex art. 26 DPR 633/1972)",
+      "file": "norm_iva2026_art92.html",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-01-19;10:1~art92",
+      "mobile": true
+    },
+    {
+      "id": "norm_tuir2026_art234",
+      "anno": 2027,
+      "uso": "Forfetario dal 2027, D.Lgs. 117/2026: niente IVA in fattura",
+      "file": "norm_tuir2026_art234.html",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art234",
       "mobile": true
     }
   ]

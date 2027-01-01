@@ -21,7 +21,7 @@ Applicazione web per fatture, incassi, F24, scadenze e documenti. I calcoli li f
 - Le ricevute di Aruba provano la spedizione, non l'emissione. La fattura diventa emessa con la ricevuta di consegna (RC) o di impossibilità di recapito (MC). Con lo scarto (NS) si elimina e si ricrea: stesso numero, file nuovo.
 - Se la rete cade a metà invio lo stato è "incerto" e il rinvio resta bloccato, per non spedire due volte.
 - Finché c'è un esito in attesa la posta viene letta ogni 2 minuti, senza segnare o cancellare messaggi.
-- Dall'11 gennaio 2027 valgono le specifiche tecniche 1.8.5: controllare il tracciato prima del primo invio dopo quella data.
+- Dall'11 gennaio 2027 valgono le specifiche tecniche 1.8.5: controllare il canale PEC prima del primo invio dopo quella data. Il file è già valido con lo schema 1.2.4.
 
 ## Progetti
 

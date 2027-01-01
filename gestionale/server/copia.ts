@@ -23,7 +23,7 @@ export function datiCopia(db: Db, doc: Documenti, id: string) {
   const conto: Pagamento['conto'] = salvato ? salvato.conto : x?.iban ? tutti.find(k => k.iban === x.iban) ?? { intestatario: mio, iban: x.iban, banca: null, bic: null, paypal: null, altro: null } : tutti[0] ?? null;
   const numero = id.split('/')[1]!, nota = f.tipo === 'nota_credito', nome = `${nota ? 'nota di credito' : 'fattura'} ${numero}/${id.slice(0, 4)}`;
   const mc = (db.prepare(`SELECT stato FROM invii WHERE tipo = 'fattura' AND fattura_id = ? ORDER BY id DESC LIMIT 1`).get(id) as { stato: string } | undefined)?.stato === 'non_recapitata';
-  return { id, nome, nota, bozza: f.stato !== 'emessa', elettronica: !!f.elettronica, data: f.data as string, righe, totale: f.importo_cent as number, bollo: !!f.bollo_virtuale, storna: f.storna as string | null, io: { ...io, nome: mio }, cliente: c, norme: x?.norme ?? [], pagata: f.data_incasso as string | null, scadenza: salvato?.scadenza ?? x?.scadenza ?? null, conto: nota || f.data_incasso ? null : conto, causale: `Saldo fattura ${numero} del ${giorno(f.data)}`, mc, file: `copia-cortesia-${numero}-${id.slice(0, 4)}.pdf` };
+  return { id, nome, nota, bozza: f.stato !== 'emessa', elettronica: !!f.elettronica, data: f.data as string, righe, totale: f.importo_cent as number, bollo: !!f.bollo_virtuale, storna: f.storna as string | null, io: { ...io, nome: mio }, cliente: c, norme: x?.norme ?? [], pagata: nota ? null : f.data_incasso as string | null, scadenza: salvato?.scadenza ?? x?.scadenza ?? null, conto: nota || f.data_incasso ? null : conto, causale: `Saldo fattura ${numero} del ${giorno(f.data)}`, mc, file: `copia-cortesia-${numero}-${id.slice(0, 4)}.pdf` };
 }
 export type Copia = ReturnType<typeof datiCopia>;
 const estremi = (d: Copia): [string, string][] => { const c = d.conto; return c ? ([['Intestatario', c.intestatario], ['IBAN', ibanASpazi(c.iban)], ['Banca', c.banca], ['BIC', c.bic], ['Causale', d.causale], ['PayPal', c.paypal], ['Oppure', c.altro]] as [string, string | null][]).filter((r): r is [string, string] => !!r[1]) : []; };
@@ -32,7 +32,7 @@ export const oggettoCopia = (d: Copia) => `Copia di cortesia ${d.nome}`;
 export const FRASE_MC = 'Il Sistema di Interscambio non è riuscito a recapitare l’originale: è disponibile nell’area riservata del sito dell’Agenzia delle Entrate, sezione Fatture e Corrispettivi.';
 export const conFraseMc = (t: string) => t.includes(FRASE_MC) ? t : `${t}\n\n${FRASE_MC}`;
 export function testoCopia(d: Copia): string {
-  const t = [`Buongiorno,`, '', `in allegato la copia di cortesia della ${d.nome} del ${giorno(d.data)}.`, '', `Importo: ${euro(d.totale)}`, ...(d.pagata ? ['Già pagata, grazie.'] : d.scadenza && !d.nota ? [`Da pagare entro il ${giorno(d.scadenza)}`] : [])], e = estremi(d);
+  const t = [`Buongiorno,`, '', `in allegato la copia di cortesia della ${d.nome} del ${giorno(d.data)}.`, '', `Importo${d.nota ? ' stornato' : ''}: ${euro(d.totale)}`, ...(d.pagata ? ['Già pagata, grazie.'] : d.scadenza && !d.nota ? [`Da pagare entro il ${giorno(d.scadenza)}`] : [])], e = estremi(d);
   if (e.length) t.push('', ...e.map(([k, v]) => `${k}: ${v}`)); t.push('', d.elettronica ? 'La copia non ha valore fiscale: vale l’originale trasmesso al Sistema di Interscambio.' : 'La copia non ha valore fiscale: vale l’originale già emesso.', '', d.io.nome); return d.mc ? conFraseMc(t.join('\n')) : t.join('\n');
 }
 

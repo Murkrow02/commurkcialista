@@ -4,7 +4,7 @@ import { Check, Mail, Pencil, Plus, Send, Trash2 } from 'lucide-react';
 import { Dialogo, api, euro, giorno, type P } from './comuni.tsx';
 
 const aSpazi = (t: string) => t.replace(/(.{4})(?=.)/g, '$1 ');
-export const nomeConto = (c: any) => `${c.banca ? c.banca + ', ' : ''}${c.iban.slice(0, 2)}…${c.iban.slice(-4)}`;
+export const nomeConto = (c: any) => `Finisce con ${c.iban.slice(-4)}${c.banca ? ', ' + c.banca : ''}`;
 
 export function ModuloConto({ fai, x, primo, chiudi }: Pick<P, 'fai'> & { x: any; primo: boolean; chiudi: (id?: number) => void }) {
   const salva = (ev: FormEvent<HTMLFormElement>) => { ev.preventDefault(); ev.stopPropagation(); const d = Object.fromEntries(new FormData(ev.currentTarget)); let id = 0; void fai(async () => { id = (await api('conti', { ...d, id: x.id, predefinito: primo || !!d.predefinito })).id; }, 'Conto salvato').then(ok => { if (ok) chiudi(id); }); };
@@ -41,13 +41,13 @@ export function StatoCopia({ s, id }: { s: any; id: string }) {
 }
 export function MandaCopia({ s, fai, id, cliente, importo, chiudi }: Pick<P, 's' | 'fai'> & { id: string; cliente: string; importo: number; chiudi: () => void }) {
   const c = useCopia(id), u = ultimaCopia(s, id), gia = u && u.stato !== 'errore';
-  return <Dialogo titolo="Mando la copia al cliente?" chiudi={chiudi}><form className="pila" onSubmit={ev => { ev.preventDefault(); const x = c.x!; chiudi(); void fai(() => api('fatture/copia', { id, a: x.a, testo: x.testo, ripeti: !!gia }), 'Copia inviata'); }}><p>Fattura {id.split('/').reverse().join('/')} per {cliente}, <strong className="num">{euro(importo)}</strong>. Parte subito.</p>{gia && <p className="attento">{u.stato === 'incerta' ? 'Forse una copia è già partita: così rischi di mandarne due.' : 'L’hai già mandata: così il cliente ne riceve un’altra.'}</p>}<CampiCopia c={c} /><div className="riga"><button className="btn" disabled={!c.x}><Send />{gia ? 'Manda di nuovo' : 'Manda adesso'}</button><button type="button" className="btn vetro" onClick={chiudi}>Annulla</button></div></form></Dialogo>;
+  return <Dialogo titolo="Mando la copia al cliente?" chiudi={chiudi}><form className="pila" onSubmit={ev => { ev.preventDefault(); const x = c.x!; chiudi(); void fai(() => api('fatture/copia', { id, a: x.a, testo: x.testo, ripeti: !!gia }), 'Copia inviata'); }}><p>{id.includes('/NC') ? 'Nota di credito' : 'Fattura'} {id.split('/').reverse().join('/')} per {cliente}, <strong className="num">{euro(importo)}</strong>. Parte subito.</p>{gia && <p className="attento">{u.stato === 'incerta' ? 'Forse una copia è già partita: così rischi di mandarne due.' : 'L’hai già mandata: così il cliente ne riceve un’altra.'}</p>}<CampiCopia c={c} /><div className="riga"><button className="btn" disabled={!c.x}><Send />{gia ? 'Manda di nuovo' : 'Manda adesso'}</button><button type="button" className="btn vetro" onClick={chiudi}>Annulla</button></div></form></Dialogo>;
 }
 /** Conferma dell'invio all'Agenzia, con la copia facoltativa per il cliente. */
 export function ConfermaInvio({ s, fai, x, riepilogo, chiudi }: Pick<P, 's' | 'fai'> & { x: any; riepilogo: ReactNode; chiudi: () => void }) {
   const [si, setSi] = useState<boolean>(s.copia_cliente), c = useCopia(x.id);
-  return <Dialogo titolo={`Invio la fattura ${x.id.split('/')[1]}?`} chiudi={chiudi}><form className="pila" onSubmit={ev => { ev.preventDefault(); const k = si && c.x ? { a: c.x.a, testo: c.x.testo } : undefined; chiudi(); void fai(() => api('fatture/invia', { id: x.id, copia: k }), 'Fattura inviata all’Agenzia'); }}>{riepilogo}
-    <label className="spunta"><input type="checkbox" checked={si} onChange={e => setSi(e.target.checked)} />Manda anche la copia al cliente</label>{si && <><p className="t">Parte da sola solo quando l’Agenzia accetta la fattura. Se la scarta, non parte nulla.</p><CampiCopia c={c} />{c.x && <p className="t piccolo">Se l’Agenzia non riesce a consegnare la fattura aggiungo: “{c.x.frase}”</p>}</>}
+  return <Dialogo titolo={`Invio la ${x.tipo === 'fattura' ? 'fattura' : 'nota di credito'} ${x.id.split('/')[1]}?`} chiudi={chiudi}><form className="pila" onSubmit={ev => { ev.preventDefault(); const k = si && c.x ? { a: c.x.a, testo: c.x.testo } : undefined; chiudi(); void fai(() => api('fatture/invia', { id: x.id, copia: k }), x.tipo === 'fattura' ? 'Fattura inviata all’Agenzia' : 'Nota di credito inviata all’Agenzia'); }}>{riepilogo}
+    <label className="spunta"><input type="checkbox" checked={si} onChange={e => setSi(e.target.checked)} />Manda anche la copia al cliente</label>{si && <><p className="t">Parte da sola solo quando l’Agenzia accetta l’originale. Se lo scarta, non parte nulla.</p><CampiCopia c={c} />{c.x && <p className="t piccolo">Se l’Agenzia non riesce a consegnarlo aggiungo: “{c.x.frase}”</p>}</>}
     <div className="riga"><button className="btn" disabled={si && !c.x}><Send />Invia adesso</button><button type="button" className="btn vetro" onClick={chiudi}>Annulla</button></div></form></Dialogo>;
 }
 export const BottoneCopia = ({ apri }: { apri: () => void }) => <button type="button" className="btn vetro" onClick={apri}><Mail />Manda al cliente</button>;

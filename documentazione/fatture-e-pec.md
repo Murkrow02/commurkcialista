@@ -9,6 +9,23 @@
 
 Il nome del file ha un progressivo (`progressivo_invio`) che non si riusa mai: SdI rifiuta un nome già visto. Il numero della fattura invece si riusa se quella precedente è stata scartata o mai inviata.
 
+## Storno con nota di credito
+
+Una fattura emessa non si modifica: si storna. Da "Storna", nel dettaglio della fattura, `creaStorno()` genera un XML di tipo TD04 che poi segue la stessa strada di una fattura: `da_inviare`, invio via PEC, ricevuta, `emessa`. Una bozza o una fattura scartata invece si elimina.
+
+- **Numero**: serie propria, `NC1`, `NC2`... per anno. SdI vuole almeno una cifra.
+- **Importi positivi**: il segno lo dà il tipo TD04.
+- **Fattura citata** in `DatiFattureCollegate` con numero e data, presi dal file originale se c'è. La nota non può avere una data precedente, altrimenti SdI la scarta (00418).
+- **Limiti**: mai più di quello che resta, contando anche le note non ancora inviate. Per errori e accordi c'è un anno dalla data della fattura, per un contratto annullato o uno sconto previsto no.
+- **Bollo**: 2 € sopra 77,47 €, come per la fattura. Quello della fattura resta dovuto.
+- **Incassi**: se la fattura non è pagata, lo storno riduce quanto si riceverà. Se è già pagata, riduce gli incassi dal giorno del rimborso ("Soldi restituiti il") o, se manca, dalla data della nota. Il rimborso lo fa il titolare.
+- **Progetti**: lo storno si divide come la fattura; con l'ultimo il totale torna esatto.
+- **Una nota non si storna**: per annullarla serve una nuova fattura.
+
+## Legge citata nei file
+
+`normaForfetario()` sceglie in base alla data del documento: fino al 2026 legge 190/2014, dal 2027 articoli 232-243 del D.Lgs. 117/2026, come nelle specifiche 1.10. Le note citano anche l'articolo 92 del D.Lgs. 10/2026 (prima articolo 26 del DPR 633/1972).
+
 ## Stati di un invio (`invii.stato`)
 
 | Stato | Significato |
@@ -50,4 +67,4 @@ In un file separato (`FILE_PEC`), in chiaro e leggibile solo dal proprietario. M
 
 ## Fonti
 
-Specifiche tecniche di SdI, 1.8.4 fino al 10 gennaio 2027 e 1.8.5 dall'11 gennaio 2027. Allegato A, versione 1.9.1, per i nomi e il contenuto delle ricevute. Si scaricano dal sito dell'Agenzia delle Entrate. Dopo una modifica all'XML, validarlo con lo schema XSD ufficiale.
+Specifiche tecniche di SdI, 1.8.4 fino al 10 gennaio 2027 e 1.8.5 dall'11 gennaio 2027. Allegato A, versione 1.9.1 fino al 10 gennaio 2027 e 1.10 dopo, per il file, i nomi e il contenuto delle ricevute. Fattura e nota sono state validate il 1° gennaio 2027 con gli schemi 1.2.3 e 1.2.4: tra i due cambia solo il nuovo regime RF21, che qui non serve. Si scaricano dal sito dell'Agenzia delle Entrate. Dopo una modifica all'XML, validarlo con lo schema XSD ufficiale.
